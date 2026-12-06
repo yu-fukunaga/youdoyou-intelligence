@@ -59,7 +59,7 @@ test-ios:
 	@rm -rf /tmp/test-ios.xcresult
 	@xcodebuild test \
 		-project YouDoYouClient.xcodeproj \
-		-scheme YouDoYou_iOS_Test \
+		-scheme YouDoYou_Test \
 		-destination 'platform=iOS Simulator,name=$(SIMULATOR),OS=$(SIMULATOR_OS)' \
 		-enableCodeCoverage YES \
 		-resultBundlePath /tmp/test-ios.xcresult; \
@@ -80,7 +80,7 @@ test-macos:
 	@echo "== test: macOS =="
 # 	xcodebuild test \
 # 		-project YouDoYouClient.xcodeproj \
-# 		-scheme YouDoYou_macOS_Test \
+# 		-scheme YouDoYou_Test \
 # 		-destination 'platform=macOS'
 
 .PHONY: secure

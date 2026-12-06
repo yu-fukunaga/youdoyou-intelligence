@@ -16,8 +16,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "496B2DE62F5B3E93009735E3"
-               BuildableName = "YouDoYou_iOS.app"
-               BlueprintName = "YouDoYou_iOS"
+               BuildableName = "YouDoYou.app"
+               BlueprintName = "YouDoYou"
                ReferencedContainer = "container:YouDoYouClient.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -30,7 +30,7 @@
       shouldUseLaunchSchemeArgsEnv = "YES">
       <TestPlans>
          <TestPlanReference
-            reference = "container:YouDoYou_iOS_Test.xctestplan"
+            reference = "container:YouDoYou_Test.xctestplan"
             default = "YES">
          </TestPlanReference>
       </TestPlans>
@@ -41,8 +41,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "496B2DFD2F5B3E95009735E3"
-               BuildableName = "YouDoYou_iOS_UITests.xctest"
-               BlueprintName = "YouDoYou_iOS_UITests"
+               BuildableName = "YouDoYou_UITests.xctest"
+               BlueprintName = "YouDoYou_UITests"
                ReferencedContainer = "container:YouDoYouClient.xcodeproj">
             </BuildableReference>
          </TestableReference>
@@ -64,8 +64,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "496B2DE62F5B3E93009735E3"
-            BuildableName = "YouDoYou_iOS.app"
-            BlueprintName = "YouDoYou_iOS"
+            BuildableName = "YouDoYou.app"
+            BlueprintName = "YouDoYou"
             ReferencedContainer = "container:YouDoYouClient.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -81,8 +81,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "496B2DE62F5B3E93009735E3"
-            BuildableName = "YouDoYou_iOS.app"
-            BlueprintName = "YouDoYou_iOS"
+            BuildableName = "YouDoYou.app"
+            BlueprintName = "YouDoYou"
             ReferencedContainer = "container:YouDoYouClient.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
