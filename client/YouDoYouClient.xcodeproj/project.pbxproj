@@ -52,7 +52,7 @@
 		499F8EEF30221CB100E8E893 /* YouDoYou_WidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = YouDoYou_WidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		499F8EF030221CB100E8E893 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		499F8EF230221CB100E8E893 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
-		49F1FE5E2FBB337C00450E6C /* YouDoYou_iOS_Test.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = YouDoYou_iOS_Test.xctestplan; sourceTree = "<group>"; };
+		49F1FE5E2FBB337C00450E6C /* YouDoYou_Test.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = YouDoYou_Test.xctestplan; sourceTree = "<group>"; };
 		4B5C00012FD1A00100A1B2C3 /* xcconfigs/ios/Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = xcconfigs/ios/Debug.xcconfig; sourceTree = "<group>"; };
 		4B5C00022FD1A00100A1B2C3 /* xcconfigs/ios/Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = xcconfigs/ios/Release.xcconfig; sourceTree = "<group>"; };
 		4B5C00032FD1A00100A1B2C3 /* xcconfigs/ios/Test.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = xcconfigs/ios/Test.xcconfig; sourceTree = "<group>"; };
@@ -147,7 +147,7 @@
 		496B2DDE2F5B3E93009735E3 = {
 			isa = PBXGroup;
 			children = (
-				49F1FE5E2FBB337C00450E6C /* YouDoYou_iOS_Test.xctestplan */,
+				49F1FE5E2FBB337C00450E6C /* YouDoYou_Test.xctestplan */,
 				49894E502F5B43B300F3EAAC /* Packages */,
 				4B5C00042FD1A00100A1B2C3 /* env */,
 				496B2DE92F5B3E93009735E3 /* YouDoYou */,
