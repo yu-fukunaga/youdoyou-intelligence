@@ -16,12 +16,12 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		496B2DFF2F5B3E95009735E3 /* PBXContainerItemProxy */ = {
+		496B7C2630C53AB500C3314D /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 496B2DDF2F5B3E93009735E3 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 496B2DE62F5B3E93009735E3;
-			remoteInfo = YouDoYou_iOS;
+			remoteInfo = YouDoYou;
 		};
 		499F8EFE30221CB200E8E893 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -47,24 +47,24 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		496B2DE72F5B3E93009735E3 /* YouDoYou_iOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YouDoYou_iOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		496B2DFE2F5B3E95009735E3 /* YouDoYou_iOS_UITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = YouDoYou_iOS_UITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		496B2DE72F5B3E93009735E3 /* YouDoYou.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YouDoYou.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		496B2DFE2F5B3E95009735E3 /* YouDoYou_UITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = YouDoYou_UITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		499F8EEF30221CB100E8E893 /* YouDoYou_WidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = YouDoYou_WidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		499F8EF030221CB100E8E893 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		499F8EF230221CB100E8E893 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		49F1FE5E2FBB337C00450E6C /* YouDoYou_iOS_Test.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = YouDoYou_iOS_Test.xctestplan; sourceTree = "<group>"; };
-		4B5C00012FD1A00100A1B2C3 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = xcconfigs/ios/Debug.xcconfig; sourceTree = "<group>"; };
-		4B5C00022FD1A00100A1B2C3 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = xcconfigs/ios/Release.xcconfig; sourceTree = "<group>"; };
-		4B5C00032FD1A00100A1B2C3 /* Test.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = xcconfigs/ios/Test.xcconfig; sourceTree = "<group>"; };
+		4B5C00012FD1A00100A1B2C3 /* xcconfigs/ios/Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = xcconfigs/ios/Debug.xcconfig; sourceTree = "<group>"; };
+		4B5C00022FD1A00100A1B2C3 /* xcconfigs/ios/Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = xcconfigs/ios/Release.xcconfig; sourceTree = "<group>"; };
+		4B5C00032FD1A00100A1B2C3 /* xcconfigs/ios/Test.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = xcconfigs/ios/Test.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		49894E522F5B44A800F3EAAC /* Exceptions for "Packages" folder in "YouDoYou_iOS" target */ = {
+		49894E522F5B44A800F3EAAC /* Exceptions for "Packages" folder in "YouDoYou" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				YouDoYou,
 			);
-			target = 496B2DE62F5B3E93009735E3 /* YouDoYou_iOS */;
+			target = 496B2DE62F5B3E93009735E3 /* YouDoYou */;
 		};
 		499F8F0530221CB200E8E893 /* Exceptions for "YouDoYou_Widgets" folder in "YouDoYou_WidgetsExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
@@ -73,33 +73,33 @@
 			);
 			target = 499F8EEE30221CB100E8E893 /* YouDoYou_WidgetsExtension */;
 		};
-		49E704522FA0E9FA00F0FD59 /* Exceptions for "YouDoYou_iOS" folder in "YouDoYou_iOS" target */ = {
+		49E704522FA0E9FA00F0FD59 /* Exceptions for "YouDoYou" folder in "YouDoYou" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
-			target = 496B2DE62F5B3E93009735E3 /* YouDoYou_iOS */;
+			target = 496B2DE62F5B3E93009735E3 /* YouDoYou */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		496B2DE92F5B3E93009735E3 /* YouDoYou_iOS */ = {
+		496B2DE92F5B3E93009735E3 /* YouDoYou */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				49E704522FA0E9FA00F0FD59 /* Exceptions for "YouDoYou_iOS" folder in "YouDoYou_iOS" target */,
+				49E704522FA0E9FA00F0FD59 /* Exceptions for "YouDoYou" folder in "YouDoYou" target */,
 			);
-			path = YouDoYou_iOS;
+			path = YouDoYou;
 			sourceTree = "<group>";
 		};
-		496B2E012F5B3E95009735E3 /* YouDoYou_iOS_UITests */ = {
+		496B2E012F5B3E95009735E3 /* YouDoYou_UITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = YouDoYou_iOS_UITests;
+			path = YouDoYou_UITests;
 			sourceTree = "<group>";
 		};
 		49894E502F5B43B300F3EAAC /* Packages */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				49894E522F5B44A800F3EAAC /* Exceptions for "Packages" folder in "YouDoYou_iOS" target */,
+				49894E522F5B44A800F3EAAC /* Exceptions for "Packages" folder in "YouDoYou" target */,
 			);
 			path = Packages;
 			sourceTree = "<group>";
@@ -150,8 +150,8 @@
 				49F1FE5E2FBB337C00450E6C /* YouDoYou_iOS_Test.xctestplan */,
 				49894E502F5B43B300F3EAAC /* Packages */,
 				4B5C00042FD1A00100A1B2C3 /* env */,
-				496B2DE92F5B3E93009735E3 /* YouDoYou_iOS */,
-				496B2E012F5B3E95009735E3 /* YouDoYou_iOS_UITests */,
+				496B2DE92F5B3E93009735E3 /* YouDoYou */,
+				496B2E012F5B3E95009735E3 /* YouDoYou_UITests */,
 				499F8EF430221CB100E8E893 /* YouDoYou_Widgets */,
 				49894E532F5BCBD600F3EAAC /* Frameworks */,
 				496B2DE82F5B3E93009735E3 /* Products */,
@@ -161,8 +161,8 @@
 		496B2DE82F5B3E93009735E3 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				496B2DE72F5B3E93009735E3 /* YouDoYou_iOS.app */,
-				496B2DFE2F5B3E95009735E3 /* YouDoYou_iOS_UITests.xctest */,
+				496B2DE72F5B3E93009735E3 /* YouDoYou.app */,
+				496B2DFE2F5B3E95009735E3 /* YouDoYou_UITests.xctest */,
 				499F8EEF30221CB100E8E893 /* YouDoYou_WidgetsExtension.appex */,
 			);
 			name = Products;
@@ -180,9 +180,9 @@
 		4B5C00042FD1A00100A1B2C3 /* env */ = {
 			isa = PBXGroup;
 			children = (
-				4B5C00012FD1A00100A1B2C3 /* Debug.xcconfig */,
-				4B5C00022FD1A00100A1B2C3 /* Release.xcconfig */,
-				4B5C00032FD1A00100A1B2C3 /* Test.xcconfig */,
+				4B5C00012FD1A00100A1B2C3 /* xcconfigs/ios/Debug.xcconfig */,
+				4B5C00022FD1A00100A1B2C3 /* xcconfigs/ios/Release.xcconfig */,
+				4B5C00032FD1A00100A1B2C3 /* xcconfigs/ios/Test.xcconfig */,
 			);
 			path = env;
 			sourceTree = "<group>";
@@ -190,9 +190,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		496B2DE62F5B3E93009735E3 /* YouDoYou_iOS */ = {
+		496B2DE62F5B3E93009735E3 /* YouDoYou */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 496B2E082F5B3E95009735E3 /* Build configuration list for PBXNativeTarget "YouDoYou_iOS" */;
+			buildConfigurationList = 496B2E082F5B3E95009735E3 /* Build configuration list for PBXNativeTarget "YouDoYou" */;
 			buildPhases = (
 				496B2DE32F5B3E93009735E3 /* Sources */,
 				496B2DE42F5B3E93009735E3 /* Frameworks */,
@@ -206,21 +206,21 @@
 				499F8EFF30221CB200E8E893 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				496B2DE92F5B3E93009735E3 /* YouDoYou_iOS */,
+				496B2DE92F5B3E93009735E3 /* YouDoYou */,
 				49894E502F5B43B300F3EAAC /* Packages */,
 			);
-			name = YouDoYou_iOS;
+			name = YouDoYou;
 			packageProductDependencies = (
 				49894E542F5BCBD600F3EAAC /* AppRoot */,
 				49894EA72F5DA28400F3EAAC /* FirebaseCore */,
 			);
-			productName = YouDoYou_iOS;
-			productReference = 496B2DE72F5B3E93009735E3 /* YouDoYou_iOS.app */;
+			productName = YouDoYou;
+			productReference = 496B2DE72F5B3E93009735E3 /* YouDoYou.app */;
 			productType = "com.apple.product-type.application";
 		};
-		496B2DFD2F5B3E95009735E3 /* YouDoYou_iOS_UITests */ = {
+		496B2DFD2F5B3E95009735E3 /* YouDoYou_UITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 496B2E0E2F5B3E95009735E3 /* Build configuration list for PBXNativeTarget "YouDoYou_iOS_UITests" */;
+			buildConfigurationList = 496B2E0E2F5B3E95009735E3 /* Build configuration list for PBXNativeTarget "YouDoYou_UITests" */;
 			buildPhases = (
 				496B2DFA2F5B3E95009735E3 /* Sources */,
 				496B2DFB2F5B3E95009735E3 /* Frameworks */,
@@ -229,16 +229,16 @@
 			buildRules = (
 			);
 			dependencies = (
-				496B2E002F5B3E95009735E3 /* PBXTargetDependency */,
+				496B7C2730C53AB500C3314D /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				496B2E012F5B3E95009735E3 /* YouDoYou_iOS_UITests */,
+				496B2E012F5B3E95009735E3 /* YouDoYou_UITests */,
 			);
-			name = YouDoYou_iOS_UITests;
+			name = YouDoYou_UITests;
 			packageProductDependencies = (
 			);
-			productName = YouDoYou_iOS_UITests;
-			productReference = 496B2DFE2F5B3E95009735E3 /* YouDoYou_iOS_UITests.xctest */;
+			productName = YouDoYou_UITests;
+			productReference = 496B2DFE2F5B3E95009735E3 /* YouDoYou_UITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 		499F8EEE30221CB100E8E893 /* YouDoYou_WidgetsExtension */ = {
@@ -303,8 +303,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				496B2DE62F5B3E93009735E3 /* YouDoYou_iOS */,
-				496B2DFD2F5B3E95009735E3 /* YouDoYou_iOS_UITests */,
+				496B2DE62F5B3E93009735E3 /* YouDoYou */,
+				496B2DFD2F5B3E95009735E3 /* YouDoYou_UITests */,
 				499F8EEE30221CB100E8E893 /* YouDoYou_WidgetsExtension */,
 			);
 		};
@@ -384,10 +384,10 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		496B2E002F5B3E95009735E3 /* PBXTargetDependency */ = {
+		496B7C2730C53AB500C3314D /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 496B2DE62F5B3E93009735E3 /* YouDoYou_iOS */;
-			targetProxy = 496B2DFF2F5B3E95009735E3 /* PBXContainerItemProxy */;
+			target = 496B2DE62F5B3E93009735E3 /* YouDoYou */;
+			targetProxy = 496B7C2630C53AB500C3314D /* PBXContainerItemProxy */;
 		};
 		499F8EFF30221CB200E8E893 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -518,16 +518,16 @@
 		};
 		496B2E092F5B3E95009735E3 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 4B5C00012FD1A00100A1B2C3 /* Debug.xcconfig */;
+			baseConfigurationReference = 4B5C00012FD1A00100A1B2C3 /* xcconfigs/ios/Debug.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon-Local;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-Local";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = XSG72YD495;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = YouDoYou_iOS/Info.plist;
+				INFOPLIST_FILE = YouDoYou/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = YouDoYou;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
@@ -559,7 +559,7 @@
 		};
 		496B2E0A2F5B3E95009735E3 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 4B5C00022FD1A00100A1B2C3 /* Release.xcconfig */;
+			baseConfigurationReference = 4B5C00022FD1A00100A1B2C3 /* xcconfigs/ios/Release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -568,7 +568,7 @@
 				DEVELOPMENT_TEAM = XSG72YD495;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = YouDoYou_iOS/Info.plist;
+				INFOPLIST_FILE = YouDoYou/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = YouDoYou;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
@@ -606,7 +606,7 @@
 				DEVELOPMENT_TEAM = XSG72YD495;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = jp.co.youdoyou.YouDoYou_iOS_UITests;
+				PRODUCT_BUNDLE_IDENTIFIER = "jp.co.youdoyou.ui-tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -618,7 +618,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = YouDoYou_iOS;
+				TEST_TARGET_NAME = YouDoYou;
 			};
 			name = Debug;
 		};
@@ -630,7 +630,7 @@
 				DEVELOPMENT_TEAM = XSG72YD495;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = jp.co.youdoyou.YouDoYou_iOS_UITests;
+				PRODUCT_BUNDLE_IDENTIFIER = "jp.co.youdoyou.ui-tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -642,7 +642,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = YouDoYou_iOS;
+				TEST_TARGET_NAME = YouDoYou;
 			};
 			name = Release;
 		};
@@ -812,16 +812,16 @@
 		};
 		49BC573B2F9F94510050A02D /* Test */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 4B5C00032FD1A00100A1B2C3 /* Test.xcconfig */;
+			baseConfigurationReference = 4B5C00032FD1A00100A1B2C3 /* xcconfigs/ios/Test.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon-Dev;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-Dev";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = XSG72YD495;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = YouDoYou_iOS/Info.plist;
+				INFOPLIST_FILE = YouDoYou/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = YouDoYou;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
@@ -859,7 +859,7 @@
 				DEVELOPMENT_TEAM = XSG72YD495;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = jp.co.youdoyou.YouDoYou_iOS_UITests;
+				PRODUCT_BUNDLE_IDENTIFIER = "jp.co.youdoyou.ui-tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -871,7 +871,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = YouDoYou_iOS;
+				TEST_TARGET_NAME = YouDoYou;
 			};
 			name = Test;
 		};
@@ -888,7 +888,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		496B2E082F5B3E95009735E3 /* Build configuration list for PBXNativeTarget "YouDoYou_iOS" */ = {
+		496B2E082F5B3E95009735E3 /* Build configuration list for PBXNativeTarget "YouDoYou" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				496B2E092F5B3E95009735E3 /* Debug */,
@@ -898,7 +898,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		496B2E0E2F5B3E95009735E3 /* Build configuration list for PBXNativeTarget "YouDoYou_iOS_UITests" */ = {
+		496B2E0E2F5B3E95009735E3 /* Build configuration list for PBXNativeTarget "YouDoYou_UITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				496B2E0F2F5B3E95009735E3 /* Debug */,
