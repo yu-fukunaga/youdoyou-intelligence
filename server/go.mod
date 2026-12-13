@@ -1,6 +1,6 @@
 module github.com/yu-fukunaga/youdoyou-intelligence/server
 
-go 1.26.9
+go 1.26.12
 
 replace github.com/yu-fukunaga/youdoyou-intelligence/gen-go => ../gen-go
 
