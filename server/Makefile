@@ -14,7 +14,7 @@ setup:
 install-tools:
 	echo "Installing tools..."
 	@if [ "$(SKIP_GOLANGCI_LINT)" != "1" ]; then \
-		curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b $(PWD)/bin v2.12.2; \
+		curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b $(PWD)/bin v2.16.0; \
 	fi
 
 # Bump pinned tool versions in go.mod (run manually, then commit the diff)
