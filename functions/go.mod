@@ -3,7 +3,7 @@ module github.com/yu-fukunaga/youdoyou-intelligence/functions
 go 1.26.9
 
 require (
-	github.com/GoogleCloudPlatform/functions-framework-go v1.9.2
+	github.com/GoogleCloudPlatform/functions-framework-go v1.9.3
 	github.com/cloudevents/sdk-go/v2 v2.16.2
 	github.com/google/go-github/v72 v72.0.0
 	github.com/joho/godotenv v1.5.1
