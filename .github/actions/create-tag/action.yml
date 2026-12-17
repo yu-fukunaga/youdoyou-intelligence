@@ -5,7 +5,7 @@ description: Create a release tag for a component
 inputs:
   component:
     required: true
-    description: Component name (e.g. functions, server)
+    description: Component name (e.g. server, firebase)
 
 runs:
   using: composite

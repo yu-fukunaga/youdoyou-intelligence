@@ -99,36 +99,6 @@ firebase/upgrade-tools:
 firebase/vulncheck:
 	direnv exec firebase $(MAKE) -C firebase vulncheck
 
-# --- functions ---
-.PHONY: functions/check-golangci-lint-go-version functions/format functions/gitleaks functions/gosec functions/install-tools functions/lint functions/secure functions/setup functions/vulncheck
-
-functions/check-golangci-lint-go-version:
-	direnv exec functions $(MAKE) -C functions check-golangci-lint-go-version
-
-functions/format:
-	direnv exec functions $(MAKE) -C functions format
-
-functions/gitleaks:
-	direnv exec functions $(MAKE) -C functions gitleaks
-
-functions/gosec:
-	direnv exec functions $(MAKE) -C functions gosec
-
-functions/install-tools:
-	direnv exec functions $(MAKE) -C functions install-tools
-
-functions/lint:
-	direnv exec functions $(MAKE) -C functions lint
-
-functions/secure:
-	direnv exec functions $(MAKE) -C functions secure
-
-functions/setup:
-	direnv exec functions $(MAKE) -C functions setup
-
-functions/vulncheck:
-	direnv exec functions $(MAKE) -C functions vulncheck
-
 # --- homepage ---
 .PHONY: homepage/build homepage/dev homepage/fmt homepage/gitleaks homepage/lint homepage/secure homepage/semgrep
 
