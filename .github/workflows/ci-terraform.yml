@@ -2,13 +2,7 @@ name: CI Terraform
 permissions:
   contents: read
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'terraform/**'
-  pull_request:
-    paths:
-      - 'terraform/**'
+  workflow_call:
 
 jobs:
   fmt:

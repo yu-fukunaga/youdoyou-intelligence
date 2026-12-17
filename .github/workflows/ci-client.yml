@@ -2,13 +2,7 @@ name: CI Client
 permissions:
   contents: read
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'client/**'
-  pull_request:
-    paths:
-      - 'client/**'
+  workflow_call:
 
 jobs:
   lint:

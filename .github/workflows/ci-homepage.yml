@@ -2,13 +2,7 @@ name: CI Homepage
 permissions:
   contents: read
 on:
-  push:
-    branches: [main]
-    paths:
-      - "homepage/**"
-  pull_request:
-    paths:
-      - "homepage/**"
+  workflow_call:
 
 jobs:
   lint:

@@ -1,0 +1,81 @@
+name: CI
+permissions:
+  contents: read
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      client: ${{ steps.diff.outputs.client }}
+      firebase: ${{ steps.diff.outputs.firebase }}
+      homepage: ${{ steps.diff.outputs.homepage }}
+      server: ${{ steps.diff.outputs.server }}
+      terraform: ${{ steps.diff.outputs.terraform }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          files=$(git diff --name-only "$BASE...$HEAD")
+          changed() {
+            if grep -qE "^(\.github/workflows/ci\.yml$|$1)" <<<"$files"; then
+              echo true
+            else
+              echo false
+            fi
+          }
+          {
+            echo "client=$(changed 'client/|\.github/workflows/ci-client\.yml$')"
+            echo "firebase=$(changed 'firebase/|tools/golangci-lint/|\.github/workflows/ci-firebase\.yml$')"
+            echo "homepage=$(changed 'homepage/|\.github/workflows/ci-homepage\.yml$')"
+            echo "server=$(changed 'server/|gen-go/|tools/golangci-lint/|\.github/workflows/ci-server\.yml$')"
+            echo "terraform=$(changed 'terraform/|\.github/workflows/ci-terraform\.yml$')"
+          } >>"$GITHUB_OUTPUT"
+
+  client:
+    needs: changes
+    if: needs.changes.outputs.client == 'true'
+    uses: ./.github/workflows/ci-client.yml
+
+  firebase:
+    needs: changes
+    if: needs.changes.outputs.firebase == 'true'
+    uses: ./.github/workflows/ci-firebase.yml
+
+  homepage:
+    needs: changes
+    if: needs.changes.outputs.homepage == 'true'
+    uses: ./.github/workflows/ci-homepage.yml
+
+  server:
+    needs: changes
+    if: needs.changes.outputs.server == 'true'
+    uses: ./.github/workflows/ci-server.yml
+
+  terraform:
+    needs: changes
+    if: needs.changes.outputs.terraform == 'true'
+    uses: ./.github/workflows/ci-terraform.yml
+
+  ci-result:
+    if: always()
+    needs: [changes, client, firebase, homepage, server, terraform]
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          failed=$(jq -r 'to_entries[] | select(.value.result != "success" and .value.result != "skipped") | "\(.key): \(.value.result)"' <<<"$RESULTS")
+          if [[ -n "$failed" ]]; then
+            echo "$failed"
+            exit 1
+          fi
