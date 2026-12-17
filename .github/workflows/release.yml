@@ -1,0 +1,78 @@
+name: Release
+on:
+  push:
+    branches: [main]
+  issue_comment:
+    types: [created]
+permissions: {}
+jobs:
+  prepare-server:
+    if: github.event_name == 'push'
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+    uses: yu-fukunaga/release-workflows/.github/workflows/prepare-issue.yml@1f20f70cba0397c19be11a09176374a83ded0e19 #v0.3.0
+    with:
+      component: server
+      tag-prefix: server/
+      paths: &server-paths |
+        server/
+        gen-go/
+  publish-server:
+    if: github.event_name == 'issue_comment'
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: read
+    uses: yu-fukunaga/release-workflows/.github/workflows/create-release.yml@1f20f70cba0397c19be11a09176374a83ded0e19 #v0.3.0
+    with:
+      component: server
+      tag-prefix: server/
+      paths: *server-paths
+
+  prepare-firebase:
+    if: github.event_name == 'push'
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+    uses: yu-fukunaga/release-workflows/.github/workflows/prepare-issue.yml@1f20f70cba0397c19be11a09176374a83ded0e19 #v0.3.0
+    with:
+      component: firebase
+      tag-prefix: firebase/
+      paths: firebase/
+  publish-firebase:
+    if: github.event_name == 'issue_comment'
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: read
+    uses: yu-fukunaga/release-workflows/.github/workflows/create-release.yml@1f20f70cba0397c19be11a09176374a83ded0e19 #v0.3.0
+    with:
+      component: firebase
+      tag-prefix: firebase/
+      paths: firebase/
+
+  prepare-client:
+    if: github.event_name == 'push'
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+    uses: yu-fukunaga/release-workflows/.github/workflows/prepare-issue.yml@1f20f70cba0397c19be11a09176374a83ded0e19 #v0.3.0
+    with:
+      component: client
+      tag-prefix: client/
+      paths: client/
+  publish-client:
+    if: github.event_name == 'issue_comment'
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: read
+    uses: yu-fukunaga/release-workflows/.github/workflows/create-release.yml@1f20f70cba0397c19be11a09176374a83ded0e19 #v0.3.0
+    with:
+      component: client
+      tag-prefix: client/
+      paths: client/
