@@ -1,12 +1,23 @@
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
     hooks:
       - id: trailing-whitespace
+        stages: [pre-commit]
       - id: end-of-file-fixer
+        stages: [pre-commit]
       - id: check-yaml
       - id: check-added-large-files
+        stages: [pre-commit]
       - id: check-merge-conflict
+
+  - repo: https://github.com/yu-fukunaga/pre-commit-hooks
+    rev: 0fcdbd7eb818a14ca26196a3703dbe2ee5aac200 # frozen: v0.1.0
+    hooks:
+      - id: pre-publish-review
 
   - repo: local
     hooks:
