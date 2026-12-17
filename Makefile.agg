@@ -55,10 +55,7 @@ client/test-macos:
 	direnv exec client $(MAKE) -C client test-macos
 
 # --- firebase ---
-.PHONY: firebase/check-golangci-lint-go-version firebase/emulators firebase/format firebase/gen firebase/gen/go firebase/gen/swift firebase/gitleaks firebase/install-tools firebase/lint firebase/lint/schema firebase/secure firebase/setup firebase/test firebase/upgrade-tools firebase/vulncheck
-
-firebase/check-golangci-lint-go-version:
-	direnv exec firebase $(MAKE) -C firebase check-golangci-lint-go-version
+.PHONY: firebase/emulators firebase/format firebase/gen firebase/gen/go firebase/gen/swift firebase/gitleaks firebase/install-tools firebase/lint firebase/lint/schema firebase/secure firebase/setup firebase/test firebase/upgrade-tools firebase/vulncheck
 
 firebase/emulators:
 	direnv exec firebase $(MAKE) -C firebase emulators

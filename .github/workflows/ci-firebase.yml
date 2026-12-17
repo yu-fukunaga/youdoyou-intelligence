@@ -9,6 +9,7 @@ on:
   pull_request:
     paths:
       - 'firebase/**'
+      - 'tools/golangci-lint/**'
 
 jobs:
   lint:
@@ -18,15 +19,10 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 #v7.1.0
         with:
           go-version-file: 'firebase/go.mod'
-      - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a #v9.3.0
-        with:
-          working-directory: firebase
-          version: v2.12.2
-          args: --enable=gosec
       - name: Setup
-        run: cd firebase && make setup SKIP_GOLANGCI_LINT=1
-      - name: Lint schema
-        run: cd firebase && make lint/schema
+        run: cd firebase && make setup
+      - name: Lint
+        run: cd firebase && make lint
       - name: Vulncheck
         run: cd firebase && make vulncheck
 
