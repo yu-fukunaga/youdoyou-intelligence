@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       client: ${{ steps.diff.outputs.client }}
+      codeql: ${{ steps.diff.outputs.codeql }}
       firebase: ${{ steps.diff.outputs.firebase }}
       homepage: ${{ steps.diff.outputs.homepage }}
       server: ${{ steps.diff.outputs.server }}
@@ -35,6 +36,7 @@ jobs:
           }
           {
             echo "client=$(changed 'client/|\.github/workflows/ci-client\.yml$')"
+            echo "codeql=$(changed 'server/|firebase/|gen-go/|\.github/')"
             echo "firebase=$(changed 'firebase/|tools/golangci-lint/|\.github/workflows/ci-firebase\.yml$')"
             echo "homepage=$(changed 'homepage/|\.github/workflows/ci-homepage\.yml$')"
             echo "server=$(changed 'server/|gen-go/|tools/golangci-lint/|\.github/workflows/ci-server\.yml$')"
@@ -45,6 +47,16 @@ jobs:
     needs: changes
     if: needs.changes.outputs.client == 'true'
     uses: ./.github/workflows/ci-client.yml
+
+  codeql:
+    needs: changes
+    if: github.event_name == 'pull_request' && needs.changes.outputs.codeql == 'true'
+    permissions:
+      security-events: write
+      packages: read
+      actions: read
+      contents: read
+    uses: ./.github/workflows/codeql.yml
 
   firebase:
     needs: changes
@@ -68,7 +80,7 @@ jobs:
 
   ci-result:
     if: always()
-    needs: [changes, client, firebase, homepage, server, terraform]
+    needs: [changes, client, codeql, firebase, homepage, server, terraform]
     runs-on: ubuntu-latest
     steps:
       - env:
