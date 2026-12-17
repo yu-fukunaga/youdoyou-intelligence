@@ -157,13 +157,10 @@ homepage/semgrep:
 	direnv exec homepage $(MAKE) -C homepage semgrep
 
 # --- server ---
-.PHONY: server/build server/check-golangci-lint-go-version server/deploy/dev server/dev server/dev-server server/dev-ui server/format server/gitleaks server/ingress/dev/close server/ingress/dev/open server/install-tools server/lint server/ping server/ping/cloud/dev server/secure server/seed server/setup server/test server/upgrade-tools server/vulncheck
+.PHONY: server/build server/deploy/dev server/dev server/dev-server server/dev-ui server/format server/gitleaks server/ingress/dev/close server/ingress/dev/open server/install-tools server/lint server/ping server/ping/cloud/dev server/secure server/seed server/setup server/test server/upgrade-tools server/vulncheck
 
 server/build:
 	direnv exec server $(MAKE) -C server build
-
-server/check-golangci-lint-go-version:
-	direnv exec server $(MAKE) -C server check-golangci-lint-go-version
 
 server/deploy/dev:
 	direnv exec server $(MAKE) -C server deploy/dev

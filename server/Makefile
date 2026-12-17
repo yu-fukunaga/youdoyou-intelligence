@@ -1,4 +1,4 @@
-.PHONY: build run seed check test clean setup lint secure semgrep secrets create-message upgrade-tools check-golangci-lint-go-version
+.PHONY: build run seed check test clean setup lint secure semgrep secrets create-message upgrade-tools
 
 PWD := $(shell pwd)
 DEPLOY_REGION := asia-northeast1
@@ -13,9 +13,7 @@ setup:
 
 install-tools:
 	echo "Installing tools..."
-	@if [ "$(SKIP_GOLANGCI_LINT)" != "1" ]; then \
-		curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b $(PWD)/bin v2.16.0; \
-	fi
+	cd ../tools/golangci-lint && GOTOOLCHAIN=auto go build -o $(PWD)/bin/ tool
 
 # Bump pinned tool versions in go.mod (run manually, then commit the diff)
 upgrade-tools:
@@ -75,12 +73,9 @@ test:
 	go test -v ./...
 
 # Run linter
-lint: check-golangci-lint-go-version
+lint:
 	@echo "Running linter..."
 	$(PWD)/bin/golangci-lint run --enable=gosec
-
-check-golangci-lint-go-version:
-	@../scripts/check_golangci_lint_go_version.sh $(PWD)/bin/golangci-lint
 
 # Format code
 format:
