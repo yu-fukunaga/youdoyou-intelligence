@@ -19,6 +19,9 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 #v7.1.0
         with:
           go-version-file: 'firebase/go.mod'
+          cache-dependency-path: |
+            firebase/go.sum
+            tools/golangci-lint/go.sum
       - name: Setup
         run: cd firebase && make setup
       - name: Lint
