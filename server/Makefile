@@ -75,6 +75,7 @@ test:
 # Run linter
 lint:
 	@echo "Running linter..."
+	@../scripts/check_golangci_lint_go_version.sh $(PWD)/bin/golangci-lint
 	$(PWD)/bin/golangci-lint run --enable=gosec
 
 # Format code
