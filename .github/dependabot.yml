@@ -9,14 +9,6 @@ updates:
         patterns: ["*"]
 
   - package-ecosystem: "gomod"
-    directory: "/functions"
-    schedule:
-      interval: "daily"
-    groups:
-      go-modules:
-        patterns: ["*"]
-
-  - package-ecosystem: "gomod"
     directory: "/server"
     schedule:
       interval: "daily"
