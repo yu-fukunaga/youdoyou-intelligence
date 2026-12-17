@@ -7,6 +7,11 @@ set -euo pipefail
 
 golangci_lint_bin="${1:-./bin/golangci-lint}"
 
+if [ ! -x "$golangci_lint_bin" ]; then
+  echo "golangci-lint not found at $golangci_lint_bin. Run 'make install-tools' first." >&2
+  exit 1
+fi
+
 build_version=$("$golangci_lint_bin" version 2>&1 | sed -n 's/.*built with \(go[0-9.]*\).*/\1/p')
 active_version=$(go version | sed -n 's/^go version \(go[0-9.]*\).*/\1/p')
 

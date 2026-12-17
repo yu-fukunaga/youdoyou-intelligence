@@ -9,6 +9,7 @@ on:
   pull_request:
     paths:
       - 'server/**'
+      - 'tools/golangci-lint/**'
 
 jobs:
   lint:
@@ -18,13 +19,13 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 #v7.1.0
         with:
           go-version-file: 'server/go.mod'
-      - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a #v9.3.0
-        with:
-          working-directory: server
-          version: v2.16.0
-          args: --enable=gosec
+          cache-dependency-path: |
+            server/go.sum
+            tools/golangci-lint/go.sum
       - name: Setup
-        run: cd server && make setup SKIP_GOLANGCI_LINT=1
+        run: cd server && make setup
+      - name: Lint
+        run: cd server && make lint
       - name: Vulncheck
         run: cd server && make vulncheck
 

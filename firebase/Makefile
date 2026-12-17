@@ -1,6 +1,8 @@
 -include .env
 export
 
+PWD := $(shell pwd)
+
 .PHONY: emulators
 emulators:
 	@echo "Starting emulators..."
@@ -15,9 +17,7 @@ setup:
 
 install-tools:
 	echo "Installing tools..."
-	@if [ "$(SKIP_GOLANGCI_LINT)" != "1" ]; then \
-		curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b $(PWD)/bin v2.12.2; \
-	fi
+	cd ../tools/golangci-lint && GOTOOLCHAIN=auto go build -o $(PWD)/bin/ tool
 
 upgrade-tools:
 	go get -tool golang.org/x/vuln/cmd/govulncheck@latest
@@ -42,14 +42,12 @@ test:
 	go test -v ./...
 
 # lint
-.PHONY: lint check-golangci-lint-go-version
-lint: check-golangci-lint-go-version
+.PHONY: lint
+lint:
 	@echo "Running linter..."
+	@../scripts/check_golangci_lint_go_version.sh $(PWD)/bin/golangci-lint
 	$(PWD)/bin/golangci-lint run --enable=gosec
 	@$(MAKE) lint/schema
-
-check-golangci-lint-go-version:
-	@../scripts/check_golangci_lint_go_version.sh $(PWD)/bin/golangci-lint
 
 .PHONY: lint/schema
 lint/schema:
