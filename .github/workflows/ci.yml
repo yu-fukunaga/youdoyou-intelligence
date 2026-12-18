@@ -13,9 +13,7 @@ jobs:
       client: ${{ steps.diff.outputs.client }}
       codeql: ${{ steps.diff.outputs.codeql }}
       firebase: ${{ steps.diff.outputs.firebase }}
-      homepage: ${{ steps.diff.outputs.homepage }}
       server: ${{ steps.diff.outputs.server }}
-      terraform: ${{ steps.diff.outputs.terraform }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
         with:
@@ -38,9 +36,7 @@ jobs:
             echo "client=$(changed 'client/|\.github/workflows/ci-client\.yml$')"
             echo "codeql=$(changed 'server/|firebase/|gen-go/|\.github/')"
             echo "firebase=$(changed 'firebase/|tools/golangci-lint/|\.github/workflows/ci-firebase\.yml$')"
-            echo "homepage=$(changed 'homepage/|\.github/workflows/ci-homepage\.yml$')"
             echo "server=$(changed 'server/|gen-go/|tools/golangci-lint/|\.github/workflows/ci-server\.yml$')"
-            echo "terraform=$(changed 'terraform/|\.github/workflows/ci-terraform\.yml$')"
           } >>"$GITHUB_OUTPUT"
 
   client:
@@ -63,24 +59,14 @@ jobs:
     if: needs.changes.outputs.firebase == 'true'
     uses: ./.github/workflows/ci-firebase.yml
 
-  homepage:
-    needs: changes
-    if: needs.changes.outputs.homepage == 'true'
-    uses: ./.github/workflows/ci-homepage.yml
-
   server:
     needs: changes
     if: needs.changes.outputs.server == 'true'
     uses: ./.github/workflows/ci-server.yml
 
-  terraform:
-    needs: changes
-    if: needs.changes.outputs.terraform == 'true'
-    uses: ./.github/workflows/ci-terraform.yml
-
   ci-result:
     if: always()
-    needs: [changes, client, codeql, firebase, homepage, server, terraform]
+    needs: [changes, client, codeql, firebase, server]
     runs-on: ubuntu-latest
     steps:
       - env:
