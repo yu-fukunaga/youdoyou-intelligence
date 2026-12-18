@@ -2,14 +2,7 @@ name: CI Firebase
 permissions:
   contents: read
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'firebase/**'
-  pull_request:
-    paths:
-      - 'firebase/**'
-      - 'tools/golangci-lint/**'
+  workflow_call:
 
 jobs:
   lint:

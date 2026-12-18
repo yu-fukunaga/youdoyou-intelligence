@@ -2,14 +2,7 @@ name: CI Server
 permissions:
   contents: read
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'server/**'
-  pull_request:
-    paths:
-      - 'server/**'
-      - 'tools/golangci-lint/**'
+  workflow_call:
 
 jobs:
   lint:

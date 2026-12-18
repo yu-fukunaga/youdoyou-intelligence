@@ -1,0 +1,84 @@
+name: CI
+permissions:
+  contents: read
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      client: ${{ steps.diff.outputs.client }}
+      codeql: ${{ steps.diff.outputs.codeql }}
+      firebase: ${{ steps.diff.outputs.firebase }}
+      server: ${{ steps.diff.outputs.server }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          files=$(git diff --name-only "$BASE...$HEAD")
+          changed() {
+            if grep -qE "^(\.github/workflows/ci\.yml$|$1)" <<<"$files"; then
+              echo true
+            else
+              echo false
+            fi
+          }
+          {
+            echo "client=$(changed 'client/|\.github/workflows/ci-client\.yml$')"
+            echo "codeql=$(jq -cn \
+              --argjson actions "$(changed '\.github/')" \
+              --argjson go "$(changed 'server/|firebase/|gen-go/')" \
+              '[if $actions then "actions" else empty end, if $go then "go" else empty end]')"
+            echo "firebase=$(changed 'firebase/|tools/golangci-lint/|\.github/workflows/ci-firebase\.yml$')"
+            echo "server=$(changed 'server/|gen-go/|tools/golangci-lint/|\.github/workflows/ci-server\.yml$')"
+          } >>"$GITHUB_OUTPUT"
+
+  client:
+    needs: changes
+    if: needs.changes.outputs.client == 'true'
+    uses: ./.github/workflows/ci-client.yml
+
+  codeql:
+    needs: changes
+    if: github.event_name == 'pull_request' && needs.changes.outputs.codeql != '[]'
+    permissions:
+      security-events: write
+      packages: read
+      actions: read
+      contents: read
+    uses: ./.github/workflows/codeql.yml
+    with:
+      languages: ${{ needs.changes.outputs.codeql }}
+
+  firebase:
+    needs: changes
+    if: needs.changes.outputs.firebase == 'true'
+    uses: ./.github/workflows/ci-firebase.yml
+
+  server:
+    needs: changes
+    if: needs.changes.outputs.server == 'true'
+    uses: ./.github/workflows/ci-server.yml
+
+  result:
+    if: always()
+    needs: [changes, client, codeql, firebase, server]
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          failed=$(jq -r 'to_entries[] | select(.value.result != "success" and .value.result != "skipped") | "\(.key): \(.value.result)"' <<<"$RESULTS")
+          if [[ -n "$failed" ]]; then
+            echo "$failed"
+            exit 1
+          fi
