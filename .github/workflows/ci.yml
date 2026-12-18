@@ -69,7 +69,7 @@ jobs:
     if: needs.changes.outputs.server == 'true'
     uses: ./.github/workflows/ci-server.yml
 
-  ci-result:
+  result:
     if: always()
     needs: [changes, client, codeql, firebase, server]
     runs-on: ubuntu-latest
