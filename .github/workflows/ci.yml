@@ -34,7 +34,10 @@ jobs:
           }
           {
             echo "client=$(changed 'client/|\.github/workflows/ci-client\.yml$')"
-            echo "codeql=$(changed 'server/|firebase/|gen-go/|\.github/')"
+            echo "codeql=$(jq -cn \
+              --argjson actions "$(changed '\.github/')" \
+              --argjson go "$(changed 'server/|firebase/|gen-go/')" \
+              '[if $actions then "actions" else empty end, if $go then "go" else empty end]')"
             echo "firebase=$(changed 'firebase/|tools/golangci-lint/|\.github/workflows/ci-firebase\.yml$')"
             echo "server=$(changed 'server/|gen-go/|tools/golangci-lint/|\.github/workflows/ci-server\.yml$')"
           } >>"$GITHUB_OUTPUT"
@@ -46,13 +49,15 @@ jobs:
 
   codeql:
     needs: changes
-    if: github.event_name == 'pull_request' && needs.changes.outputs.codeql == 'true'
+    if: github.event_name == 'pull_request' && needs.changes.outputs.codeql != '[]'
     permissions:
       security-events: write
       packages: read
       actions: read
       contents: read
     uses: ./.github/workflows/codeql.yml
+    with:
+      languages: ${{ needs.changes.outputs.codeql }}
 
   firebase:
     needs: changes

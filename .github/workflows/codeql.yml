@@ -6,6 +6,10 @@ on:
       - develop
       - main
   workflow_call:
+    inputs:
+      languages:
+        type: string
+        required: false
   schedule:
     - cron: '34 4 * * 6'
 
@@ -22,11 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - language: actions
-            build-mode: none
-          - language: go
-            build-mode: autobuild
+        language: ${{ fromJSON(inputs.languages || '["actions","go"]') }}
 
     steps:
       - name: Checkout repository
@@ -36,7 +36,7 @@ jobs:
         uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 #v4.39.6
         with:
           languages: ${{ matrix.language }}
-          build-mode: ${{ matrix.build-mode }}
+          build-mode: ${{ (matrix.language == 'go' && 'autobuild') || 'none' }}
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 #v4.39.6
