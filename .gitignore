@@ -58,6 +58,7 @@ DerivedData/
 *.moved-aside
 *.xcuserstate
 **/xcuserdata/
+**/xcshareddata/xcodecloud/manifest.json
 .swiftpm/xcode/package.resolved
 *.code-workspace
 GoogleService-Info*.plist
@@ -72,3 +73,10 @@ GoogleService-Info*.plist
 docs/task-notes/*.md
 !docs/task-notes/README.md
 !docs/task-notes/done/
+
+# Temporary: docs still being drafted (remove when ready to commit)
+docs/*
+!docs/task-notes/
+/AGENTS.md
+/terraform/README.md
+/client/YouDoYouClient.xcodeproj/xcshareddata/xcschemes/YouDoYou_Prod.xcscheme
