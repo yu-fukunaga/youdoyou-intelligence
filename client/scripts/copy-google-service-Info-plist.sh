@@ -1,7 +1,7 @@
 #!/bin/bash
 case "${CONFIGURATION}" in
   "Debug"|"Test")
-    if [ "${PLATFORM_NAME}" = "iphonesimulator" ] || [ -n "${MAC_IP_ADDRESS}" ]; then
+    if [ "${PLATFORM_NAME}" = "iphonesimulator" ]; then
       PLIST_SOURCE="${PROJECT_DIR}/env/plists/GoogleService-Info-emu.plist"
     else
       PLIST_SOURCE="${PROJECT_DIR}/env/plists/GoogleService-Info-dev.plist"

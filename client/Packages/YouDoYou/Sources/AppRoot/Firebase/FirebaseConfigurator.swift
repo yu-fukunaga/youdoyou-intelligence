@@ -6,7 +6,7 @@ import FirebaseStorage
 
 public func configureFirebase() {
   #if DEBUG
-    if EnvUtils.isEmulator {
+    if EnvUtils.isSimulator {
       configureWithEmulator()
       return
     }
