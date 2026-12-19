@@ -14,9 +14,11 @@ else
   SOURCE="${CI_BRANCH:-unknown}"
 fi
 
+COMMIT_URL="https://github.com/yu-fukunaga/youdoyou-intelligence/commit/${CI_COMMIT:0:7}"
+
 # Write the TestFlight "What to Test" notes
 mkdir -p TestFlight
 for LOCALE in en-US ja; do
-  printf '%s\n%s\n' "${SOURCE}" "${CI_COMMIT:0:7}" > "TestFlight/WhatToTest.${LOCALE}.txt"
+  printf '%s\n%s\n' "${SOURCE}" "${COMMIT_URL}" > "TestFlight/WhatToTest.${LOCALE}.txt"
 done
 cat TestFlight/WhatToTest.en-US.txt
