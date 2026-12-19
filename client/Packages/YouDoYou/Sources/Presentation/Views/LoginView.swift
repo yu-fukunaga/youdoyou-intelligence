@@ -40,7 +40,7 @@ public struct LoginView: View {
       .buttonStyle(.borderedProminent)
       .disabled(isLoading)
       #if DEBUG
-        .disabled(EnvUtils.isSimulator)
+        .disabled(true)
       #endif
 
       #if DEBUG
@@ -57,9 +57,9 @@ public struct LoginView: View {
           }
         }
         .buttonStyle(.borderedProminent)
-        .disabled(isLoading || !EnvUtils.isSimulator)
+        .disabled(isLoading)
 
-        Text(EnvUtils.isSimulator ? "Emulator" : "Dev")
+        Text("Emulator")
           .font(.caption)
           .foregroundColor(.secondary)
       #endif
