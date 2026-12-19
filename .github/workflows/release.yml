@@ -12,7 +12,7 @@ jobs:
       contents: read
       issues: write
       pull-requests: read
-    uses: yu-fukunaga/release-workflows/.github/workflows/prepare-issue.yml@1f20f70cba0397c19be11a09176374a83ded0e19 #v0.3.0
+    uses: yu-fukunaga/release-workflows/.github/workflows/prepare-issue.yml@3c5d48b245a4e93455f84c298c558ec0cf3b4357 #v0.3.1
     with:
       component: server
       tag-prefix: server/
@@ -25,7 +25,7 @@ jobs:
       contents: write
       issues: write
       pull-requests: read
-    uses: yu-fukunaga/release-workflows/.github/workflows/create-release.yml@1f20f70cba0397c19be11a09176374a83ded0e19 #v0.3.0
+    uses: yu-fukunaga/release-workflows/.github/workflows/create-release.yml@3c5d48b245a4e93455f84c298c558ec0cf3b4357 #v0.3.1
     with:
       component: server
       tag-prefix: server/
@@ -37,7 +37,7 @@ jobs:
       contents: read
       issues: write
       pull-requests: read
-    uses: yu-fukunaga/release-workflows/.github/workflows/prepare-issue.yml@1f20f70cba0397c19be11a09176374a83ded0e19 #v0.3.0
+    uses: yu-fukunaga/release-workflows/.github/workflows/prepare-issue.yml@3c5d48b245a4e93455f84c298c558ec0cf3b4357 #v0.3.1
     with:
       component: firebase
       tag-prefix: firebase/
@@ -48,7 +48,7 @@ jobs:
       contents: write
       issues: write
       pull-requests: read
-    uses: yu-fukunaga/release-workflows/.github/workflows/create-release.yml@1f20f70cba0397c19be11a09176374a83ded0e19 #v0.3.0
+    uses: yu-fukunaga/release-workflows/.github/workflows/create-release.yml@3c5d48b245a4e93455f84c298c558ec0cf3b4357 #v0.3.1
     with:
       component: firebase
       tag-prefix: firebase/
@@ -60,7 +60,7 @@ jobs:
       contents: read
       issues: write
       pull-requests: read
-    uses: yu-fukunaga/release-workflows/.github/workflows/prepare-issue.yml@1f20f70cba0397c19be11a09176374a83ded0e19 #v0.3.0
+    uses: yu-fukunaga/release-workflows/.github/workflows/prepare-issue.yml@3c5d48b245a4e93455f84c298c558ec0cf3b4357 #v0.3.1
     with:
       component: client
       tag-prefix: client/
@@ -71,7 +71,7 @@ jobs:
       contents: write
       issues: write
       pull-requests: read
-    uses: yu-fukunaga/release-workflows/.github/workflows/create-release.yml@1f20f70cba0397c19be11a09176374a83ded0e19 #v0.3.0
+    uses: yu-fukunaga/release-workflows/.github/workflows/create-release.yml@3c5d48b245a4e93455f84c298c558ec0cf3b4357 #v0.3.1
     with:
       component: client
       tag-prefix: client/
