@@ -7,6 +7,9 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+    # No wait for our own releases.
+    cooldown:
+      exclude: ["yu-fukunaga/*"]
 
   - package-ecosystem: "gomod"
     directory: "/server"
