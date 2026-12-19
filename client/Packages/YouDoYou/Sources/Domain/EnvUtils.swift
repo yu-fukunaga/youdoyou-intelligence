@@ -4,7 +4,7 @@ import Foundation
 
 #if DEBUG
   public enum EnvUtils {
-    public static var isEmulator: Bool {
+    public static var isSimulator: Bool {
       ProcessInfo.processInfo.environment["SIMULATOR_DEVICE_NAME"] != nil
     }
 
