@@ -2,6 +2,7 @@
 SWIFT_FORMAT := swift-format
 SIMULATOR := iPhone 17 Pro
 SIMULATOR_OS := 26.5
+OP_VAULT ?= Private
 
 # Commands
 .PHONY: format
@@ -27,6 +28,15 @@ lint:
 .PHONY: ci-lint
 ci-lint:
 	$(SWIFT_FORMAT) lint --recursive --strict .
+
+# Fetch the dev Firebase config from 1Password. The next YouDoYou_Dev build moves it into the app.
+.PHONY: firebase-config
+firebase-config:
+	@op read --force --out-file GoogleService-Info.plist "op://$(OP_VAULT)/youdoyou-intelligence-dev/GoogleService-Info.plist"
+
+.PHONY: firebase-config-clean
+firebase-config-clean:
+	@rm -f GoogleService-Info.plist
 
 # Build commands
 .PHONY: build-package
