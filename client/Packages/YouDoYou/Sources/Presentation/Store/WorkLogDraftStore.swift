@@ -52,10 +52,16 @@ public final class WorkLogDraftStore {
   }
 
   private enum Keys {
-    static let startDate = "timerStartedAt"
-    static let workTopicId = "timerWorkTopicId"
-    static let workTopicTitle = "timerWorkTopicTitle"
-    static let content = "timerContent"
+    #if DEBUG
+      private static let prefix = "emulator."
+    #else
+      private static let prefix = ""
+    #endif
+
+    static let startDate = prefix + "timerStartedAt"
+    static let workTopicId = prefix + "timerWorkTopicId"
+    static let workTopicTitle = prefix + "timerWorkTopicTitle"
+    static let content = prefix + "timerContent"
   }
 
   public init(repository: any WorkLogRepositoryProtocol, authRepository: any AuthRepositoryProtocol) {
