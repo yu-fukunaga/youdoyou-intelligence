@@ -6,19 +6,17 @@ import FirebaseStorage
 
 public func configureFirebase() {
   #if DEBUG
-    if EnvUtils.isSimulator {
-      configureWithEmulator()
-      return
-    }
+    configureWithEmulator()
+  #else
+    FirebaseApp.configure()
   #endif
-  FirebaseApp.configure()
 }
 
 #if DEBUG
   private func configureWithEmulator() {
     FirebaseApp.configure()
 
-    let host = EnvUtils.emulatorHost
+    let host = "localhost"
     let firestoreSettings = Firestore.firestore().settings
     firestoreSettings.host = "\(host):8080"
     firestoreSettings.cacheSettings = MemoryCacheSettings()
