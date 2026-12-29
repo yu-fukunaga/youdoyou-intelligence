@@ -4,7 +4,7 @@
 # re-run `make aggregate` and commit the diff.
 
 # --- client ---
-.PHONY: client/build-package client/build-package-ios client/build-package-macos client/ci-lint client/clean-package client/coverage client/firebase-config client/firebase-config-clean client/format client/gitleaks client/lint client/precommit-format client/secure client/semgrep client/swift-format client/test client/test-ios client/test-macos
+.PHONY: client/build-package client/build-package-ios client/build-package-macos client/ci-lint client/clean-package client/coverage client/firebase-config client/firebase-config-clean client/format client/gitleaks client/lint client/precommit-format client/secure client/semgrep client/swift-format client/test client/test-ios client/test-ios-ui client/test-macos
 
 client/build-package:
 	direnv exec client $(MAKE) -C client build-package
@@ -56,6 +56,9 @@ client/test:
 
 client/test-ios:
 	direnv exec client $(MAKE) -C client test-ios
+
+client/test-ios-ui:
+	direnv exec client $(MAKE) -C client test-ios-ui
 
 client/test-macos:
 	direnv exec client $(MAKE) -C client test-macos

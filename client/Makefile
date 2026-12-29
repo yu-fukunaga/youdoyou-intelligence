@@ -72,10 +72,21 @@ test-ios:
 		-scheme YouDoYou_Emu \
 		-destination 'platform=iOS Simulator,name=$(SIMULATOR),OS=$(SIMULATOR_OS)' \
 		-enableCodeCoverage YES \
+		-skip-testing:YouDoYou_UITests \
 		-resultBundlePath /tmp/test-ios.xcresult; \
 	TEST_EXIT=$$?; \
 	$(MAKE) coverage; \
 	exit $$TEST_EXIT
+
+.PHONY: test-ios-ui
+test-ios-ui:
+	@echo "== UI test: iOS Simulator =="
+	@xcodebuild test \
+		-project YouDoYouClient.xcodeproj \
+		-scheme YouDoYou_Emu \
+		-destination 'platform=iOS Simulator,name=$(SIMULATOR),OS=$(SIMULATOR_OS)' \
+		-only-testing:YouDoYou_UITests/YouDoYouClientUITests/testSignInAsTestUser \
+		-parallel-testing-enabled NO
 
 .PHONY: coverage
 coverage:

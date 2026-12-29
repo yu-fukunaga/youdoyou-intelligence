@@ -16,12 +16,26 @@ final class YouDoYouClientUITests: XCTestCase {
   }
 
   @MainActor
-  func testExample() throws {
-    // UI tests must launch the application that they test.
+  func testSignInAsTestUser() throws {
     let app = XCUIApplication()
     app.launch()
 
-    // Use XCTAssert and related functions to verify your tests produce the correct results.
+    let signInButton = app.buttons["Sign In as Test User"]
+    XCTAssertTrue(signInButton.waitForExistence(timeout: 10))
+    attachScreenshot(of: app, named: "1. Login")
+
+    signInButton.tap()
+
+    XCTAssertTrue(app.tabBars.buttons["Home"].waitForExistence(timeout: 10))
+    attachScreenshot(of: app, named: "2. Home")
+  }
+
+  @MainActor
+  private func attachScreenshot(of app: XCUIApplication, named name: String) {
+    let attachment = XCTAttachment(screenshot: app.screenshot())
+    attachment.name = name
+    attachment.lifetime = .keepAlways
+    add(attachment)
   }
 
   @MainActor
