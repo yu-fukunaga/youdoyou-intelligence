@@ -1,6 +1,5 @@
 .PHONY: build run seed check test clean setup lint secure semgrep secrets create-message upgrade-tools
 
-PWD := $(shell pwd)
 DEPLOY_REGION := asia-northeast1
 
 
@@ -8,12 +7,7 @@ DEPLOY_REGION := asia-northeast1
 setup:
 	@echo "Setting up..."
 	@if [ "$(CI)" != "true" ]; then direnv allow .; fi
-	$(MAKE) install-tools
 	go mod tidy
-
-install-tools:
-	echo "Installing tools..."
-	cd ../tools/golangci-lint && GOTOOLCHAIN=auto go build -o $(PWD)/bin/ tool
 
 # Bump pinned tool versions in go.mod (run manually, then commit the diff)
 upgrade-tools:
@@ -75,14 +69,13 @@ test:
 # Run linter
 lint:
 	@echo "Running linter..."
-	@../scripts/check_golangci_lint_go_version.sh $(PWD)/bin/golangci-lint
-	$(PWD)/bin/golangci-lint run --enable=gosec
+	GOTOOLCHAIN=auto go tool -modfile=../tools/golangci-lint/go.mod golangci-lint run --enable=gosec
 
 # Format code
 format:
 	@echo "Formatting code..."
 	go fmt ./...
-	$(PWD)/bin/golangci-lint run --fix
+	GOTOOLCHAIN=auto go tool -modfile=../tools/golangci-lint/go.mod golangci-lint run --fix
 
 vulncheck:
 	@go tool govulncheck ./...
