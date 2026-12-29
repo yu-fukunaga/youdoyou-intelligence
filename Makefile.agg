@@ -61,7 +61,7 @@ client/test-macos:
 	direnv exec client $(MAKE) -C client test-macos
 
 # --- firebase ---
-.PHONY: firebase/emulators firebase/format firebase/gen firebase/gen/go firebase/gen/swift firebase/gitleaks firebase/install-tools firebase/lint firebase/lint/schema firebase/secure firebase/setup firebase/test firebase/upgrade-tools firebase/vulncheck
+.PHONY: firebase/emulators firebase/format firebase/gen firebase/gen/go firebase/gen/swift firebase/gitleaks firebase/lint firebase/lint/schema firebase/secure firebase/setup firebase/test firebase/upgrade-tools firebase/vulncheck
 
 firebase/emulators:
 	direnv exec firebase $(MAKE) -C firebase emulators
@@ -80,9 +80,6 @@ firebase/gen/swift:
 
 firebase/gitleaks:
 	direnv exec firebase $(MAKE) -C firebase gitleaks
-
-firebase/install-tools:
-	direnv exec firebase $(MAKE) -C firebase install-tools
 
 firebase/lint:
 	direnv exec firebase $(MAKE) -C firebase lint
@@ -130,7 +127,7 @@ homepage/semgrep:
 	direnv exec homepage $(MAKE) -C homepage semgrep
 
 # --- server ---
-.PHONY: server/build server/deploy/dev server/dev server/dev-server server/dev-ui server/format server/gitleaks server/ingress/dev/close server/ingress/dev/open server/install-tools server/lint server/ping server/ping/cloud/dev server/secure server/seed server/setup server/test server/upgrade-tools server/vulncheck
+.PHONY: server/build server/deploy/dev server/dev server/dev-server server/dev-ui server/format server/gitleaks server/ingress/dev/close server/ingress/dev/open server/lint server/ping server/ping/cloud/dev server/secure server/seed server/setup server/test server/upgrade-tools server/vulncheck
 
 server/build:
 	direnv exec server $(MAKE) -C server build
@@ -158,9 +155,6 @@ server/ingress/dev/close:
 
 server/ingress/dev/open:
 	direnv exec server $(MAKE) -C server ingress/dev/open
-
-server/install-tools:
-	direnv exec server $(MAKE) -C server install-tools
 
 server/lint:
 	direnv exec server $(MAKE) -C server lint

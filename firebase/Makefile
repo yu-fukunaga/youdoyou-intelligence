@@ -1,8 +1,6 @@
 -include .env
 export
 
-PWD := $(shell pwd)
-
 .PHONY: emulators
 emulators:
 	@echo "Starting emulators..."
@@ -12,12 +10,7 @@ emulators:
 setup:
 	@echo "Setting up..."
 	@if [ "$(CI)" != "true" ]; then direnv allow .; fi
-	$(MAKE) install-tools
 	go mod tidy
-
-install-tools:
-	echo "Installing tools..."
-	cd ../tools/golangci-lint && GOTOOLCHAIN=auto go build -o $(PWD)/bin/ tool
 
 upgrade-tools:
 	go get -tool golang.org/x/vuln/cmd/govulncheck@latest
@@ -45,8 +38,7 @@ test:
 .PHONY: lint
 lint:
 	@echo "Running linter..."
-	@../scripts/check_golangci_lint_go_version.sh $(PWD)/bin/golangci-lint
-	$(PWD)/bin/golangci-lint run --enable=gosec
+	GOTOOLCHAIN=auto go tool -modfile=../tools/golangci-lint/go.mod golangci-lint run --enable=gosec
 	@$(MAKE) lint/schema
 
 .PHONY: lint/schema
@@ -58,7 +50,7 @@ lint/schema:
 format:
 	@echo "Formatting code..."
 	go fmt ./...
-	$(PWD)/bin/golangci-lint run --fix
+	GOTOOLCHAIN=auto go tool -modfile=../tools/golangci-lint/go.mod golangci-lint run --fix
 
 # secure
 .PHONY: gitleaks
