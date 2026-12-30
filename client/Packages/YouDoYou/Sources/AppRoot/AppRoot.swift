@@ -22,7 +22,11 @@ public struct RootView: View {
         ProgressView()
       }
       else if authState.isAuthenticated {
-        mainContent
+        #if os(macOS)
+          SidebarView()
+        #else
+          mainContent
+        #endif
       }
       else {
         LoginView()
