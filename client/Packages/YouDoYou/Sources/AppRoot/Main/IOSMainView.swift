@@ -68,6 +68,8 @@ struct IOSMainView: View {
     .sheet(isPresented: $navigationState.isShowingSettings) {
       SettingsView()
     }
-
+    .onAppear {
+      workLogDraftStore.restore()
+    }
   }
 }

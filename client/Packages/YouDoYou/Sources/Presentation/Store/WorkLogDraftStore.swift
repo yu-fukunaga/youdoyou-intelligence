@@ -65,7 +65,6 @@ public final class WorkLogDraftStore {
   public init(workLogRepository: any WorkLogRepositoryProtocol, authRepository: any AuthRepositoryProtocol) {
     self.workLogRepository = workLogRepository
     self.authRepository = authRepository
-    restore()
   }
 
   public func start(workTopicId: String) {
@@ -159,7 +158,7 @@ public final class WorkLogDraftStore {
   }
 
   // アプリ起動時に復元
-  private func restore() {
+  public func restore() {
     guard
       let userId = UserDefaults.standard.string(forKey: Keys.userId),
       userId == authRepository.currentUser?.id,
