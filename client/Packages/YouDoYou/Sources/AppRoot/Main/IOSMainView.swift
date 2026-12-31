@@ -12,7 +12,10 @@ struct IOSMainView: View {
   init(workLogRepository: WorkLogRepository) {
     self.workLogRepository = workLogRepository
     self._workLogDraftStore = State(
-      initialValue: WorkLogDraftStore(workLogRepository: workLogRepository)
+      initialValue: WorkLogDraftStore(
+        workLogRepository: workLogRepository,
+        authRepository: AuthRepository()
+      )
     )
   }
 

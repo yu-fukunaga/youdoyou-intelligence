@@ -35,6 +35,7 @@ public final class WorkLogDraftStore {
   }
 
   private let workLogRepository: any WorkLogRepositoryProtocol
+  private let authRepository: any AuthRepositoryProtocol
 
   private var timerPublisher: AnyCancellable?
 
@@ -54,14 +55,16 @@ public final class WorkLogDraftStore {
       private static let prefix = ""
     #endif
 
+    static let userId = prefix + "timerUserId"
     static let startDate = prefix + "timerStartedAt"
     static let workTopicId = prefix + "timerWorkTopicId"
     static let workTopicTitle = prefix + "timerWorkTopicTitle"
     static let comment = prefix + "timerComment"
   }
 
-  public init(workLogRepository: any WorkLogRepositoryProtocol) {
+  public init(workLogRepository: any WorkLogRepositoryProtocol, authRepository: any AuthRepositoryProtocol) {
     self.workLogRepository = workLogRepository
+    self.authRepository = authRepository
     restore()
   }
 
@@ -71,8 +74,10 @@ public final class WorkLogDraftStore {
     activeWorkTopicId = workTopicId
 
     // 永続化
+    UserDefaults.standard.set(authRepository.currentUser?.id, forKey: Keys.userId)
     UserDefaults.standard.set(now, forKey: Keys.startDate)
     UserDefaults.standard.set(workTopicId, forKey: Keys.workTopicId)
+    UserDefaults.standard.set(comment, forKey: Keys.comment)
 
     startTicking()
   }
@@ -156,6 +161,8 @@ public final class WorkLogDraftStore {
   // アプリ起動時に復元
   private func restore() {
     guard
+      let userId = UserDefaults.standard.string(forKey: Keys.userId),
+      userId == authRepository.currentUser?.id,
       let startDate = UserDefaults.standard.object(forKey: Keys.startDate) as? Date,
       let workTopicId = UserDefaults.standard.string(forKey: Keys.workTopicId)
     else { return }
@@ -184,6 +191,7 @@ public final class WorkLogDraftStore {
   }
 
   private func clearPersisted() {
+    UserDefaults.standard.removeObject(forKey: Keys.userId)
     UserDefaults.standard.removeObject(forKey: Keys.startDate)
     UserDefaults.standard.removeObject(forKey: Keys.workTopicId)
     UserDefaults.standard.removeObject(forKey: Keys.workTopicTitle)
