@@ -2,7 +2,7 @@
   import Presentation
   import SwiftUI
 
-  struct SidebarView: View {
+  struct MacOSMainView: View {
     @EnvironmentObject private var authState: AuthState
     @State private var selection: SidebarItem? = .workLogs
 
