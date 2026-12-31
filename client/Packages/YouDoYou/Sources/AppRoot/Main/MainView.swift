@@ -11,7 +11,7 @@ struct MainView: View {
     _appState = StateObject(
       wrappedValue: AppState(workTopicRepository: WorkTopicRepository(uid: uid))
     )
-    self.workLogRepository = WorkLogRepository()
+    self.workLogRepository = WorkLogRepository(uid: uid)
   }
 
   var body: some View {

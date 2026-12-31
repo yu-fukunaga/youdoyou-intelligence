@@ -4,13 +4,17 @@ import SwiftUI
 
 struct IOSMainView: View {
   let workLogRepository: WorkLogRepository
-  @State private var workLogDraftStore = WorkLogDraftStore(
-    repository: WorkLogRepository(),
-    authRepository: AuthRepository()
-  )
+  @State private var workLogDraftStore: WorkLogDraftStore
   @EnvironmentObject private var appState: AppState
   @StateObject private var navigationState = NavigationState()
   @State private var selectedTab = 0
+
+  init(workLogRepository: WorkLogRepository) {
+    self.workLogRepository = workLogRepository
+    self._workLogDraftStore = State(
+      initialValue: WorkLogDraftStore(workLogRepository: workLogRepository)
+    )
+  }
 
   var body: some View {
 

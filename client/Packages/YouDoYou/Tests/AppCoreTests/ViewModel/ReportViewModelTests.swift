@@ -11,17 +11,14 @@ private func date(_ y: Int, _ m: Int, _ d: Int, _ h: Int = 0) -> Date {
 
 private func workLog(
   workTopicId: String,
-  startedAt: Date,
-  endedAt: Date
+  startTime: Date,
+  endTime: Date
 ) -> WorkLog {
   WorkLog(
     workTopicId: workTopicId,
-    content: "",
-    startedAt: startedAt,
-    endedAt: endedAt,
-    userId: "u1",
-    userName: "user",
-    userIcon: ""
+    startTime: startTime,
+    endTime: endTime,
+    comment: "",
   )
 }
 
@@ -356,8 +353,8 @@ struct ReportViewModel_HeaderTotalDurationTests {
     TestCase(
       name: "sums all workLogs without filter",
       workLogs: [
-        workLog(workTopicId: "wt1", startedAt: date(2026, 1, 1, 0), endedAt: date(2026, 1, 1, 1)),
-        workLog(workTopicId: "wt2", startedAt: date(2026, 1, 1, 1), endedAt: date(2026, 1, 1, 3)),
+        workLog(workTopicId: "wt1", startTime: date(2026, 1, 1, 0), endTime: date(2026, 1, 1, 1)),
+        workLog(workTopicId: "wt2", startTime: date(2026, 1, 1, 1), endTime: date(2026, 1, 1, 3)),
       ],
       selectedItemId: nil,
       expected: 3 * 3600
@@ -365,8 +362,8 @@ struct ReportViewModel_HeaderTotalDurationTests {
     TestCase(
       name: "filters by selected workTopic",
       workLogs: [
-        workLog(workTopicId: "wt1", startedAt: date(2026, 1, 1, 0), endedAt: date(2026, 1, 1, 1)),
-        workLog(workTopicId: "wt2", startedAt: date(2026, 1, 1, 1), endedAt: date(2026, 1, 1, 3)),
+        workLog(workTopicId: "wt1", startTime: date(2026, 1, 1, 0), endTime: date(2026, 1, 1, 1)),
+        workLog(workTopicId: "wt2", startTime: date(2026, 1, 1, 1), endTime: date(2026, 1, 1, 3)),
       ],
       selectedItemId: "wt1",
       expected: 1 * 3600
@@ -395,7 +392,7 @@ struct ReportViewModel_HeaderAverageDurationTests {
   func headerAverageDuration_dividesByBucketCount() async {
     let mock = MockWorkLogRepository()
     mock.workLogs = [
-      workLog(workTopicId: "wt1", startedAt: date(2026, 1, 1, 0), endedAt: date(2026, 1, 1, 14))
+      workLog(workTopicId: "wt1", startTime: date(2026, 1, 1, 0), endTime: date(2026, 1, 1, 14))
     ]
     let vm = ReportViewModel(repository: mock)
     vm.periodType = .day
@@ -444,8 +441,8 @@ struct ReportViewModel_BarChartColumnsTests {
     TestCase(
       name: "groups by workTopic and sums duration within the bucket",
       workLogs: [
-        workLog(workTopicId: "wt1", startedAt: date(2026, 1, 1, 1), endedAt: date(2026, 1, 1, 3)),
-        workLog(workTopicId: "wt2", startedAt: date(2026, 1, 1, 5), endedAt: date(2026, 1, 1, 6)),
+        workLog(workTopicId: "wt1", startTime: date(2026, 1, 1, 1), endTime: date(2026, 1, 1, 3)),
+        workLog(workTopicId: "wt2", startTime: date(2026, 1, 1, 5), endTime: date(2026, 1, 1, 6)),
       ],
       targetBucketIndex: 3,
       expectedSegments: [
@@ -456,7 +453,7 @@ struct ReportViewModel_BarChartColumnsTests {
     TestCase(
       name: "clamps duration to the bucket when an workLog spans two buckets",
       workLogs: [
-        workLog(workTopicId: "wt1", startedAt: date(2025, 12, 31, 23), endedAt: date(2026, 1, 1, 2))
+        workLog(workTopicId: "wt1", startTime: date(2025, 12, 31, 23), endTime: date(2026, 1, 1, 2))
       ],
       targetBucketIndex: 3,
       expectedSegments: [
@@ -515,9 +512,9 @@ struct ReportViewModel_ListRowsTests {
     TestCase(
       name: "groups by workTopic per bucket and sorts by total descending",
       workLogs: [
-        workLog(workTopicId: "wt1", startedAt: date(2026, 1, 1, 1), endedAt: date(2026, 1, 1, 3)),
-        workLog(workTopicId: "wt1", startedAt: date(2026, 1, 3, 1), endedAt: date(2026, 1, 3, 2)),
-        workLog(workTopicId: "wt2", startedAt: date(2026, 1, 2, 1), endedAt: date(2026, 1, 2, 2)),
+        workLog(workTopicId: "wt1", startTime: date(2026, 1, 1, 1), endTime: date(2026, 1, 1, 3)),
+        workLog(workTopicId: "wt1", startTime: date(2026, 1, 3, 1), endTime: date(2026, 1, 3, 2)),
+        workLog(workTopicId: "wt2", startTime: date(2026, 1, 2, 1), endTime: date(2026, 1, 2, 2)),
       ],
       selectedItemId: nil,
       expectedRows: [
@@ -534,8 +531,8 @@ struct ReportViewModel_ListRowsTests {
     TestCase(
       name: "keeps every row visible (with its real total) even when an item is selected",
       workLogs: [
-        workLog(workTopicId: "wt1", startedAt: date(2026, 1, 1, 1), endedAt: date(2026, 1, 1, 3)),
-        workLog(workTopicId: "wt2", startedAt: date(2026, 1, 2, 1), endedAt: date(2026, 1, 2, 2)),
+        workLog(workTopicId: "wt1", startTime: date(2026, 1, 1, 1), endTime: date(2026, 1, 1, 3)),
+        workLog(workTopicId: "wt2", startTime: date(2026, 1, 2, 1), endTime: date(2026, 1, 2, 2)),
       ],
       selectedItemId: "wt1",
       expectedRows: [

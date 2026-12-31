@@ -49,8 +49,8 @@ public struct WorkLogCreateView: View {
           // 内容
           WorkLogContentSectionView(
             content: Binding(
-              get: { workLogDraftStore.content },
-              set: { workLogDraftStore.content = $0 }
+              get: { workLogDraftStore.comment },
+              set: { workLogDraftStore.comment = $0 }
             )
           )
 

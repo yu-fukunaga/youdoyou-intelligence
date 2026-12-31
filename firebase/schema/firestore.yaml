@@ -71,21 +71,18 @@ models:
         type: id
       workTopicId:
         type: string
-      content:
+      skillIds:
+        type: array
+        item_type: string
+      startTime:
+        type: timestamp
+      endTime:
+        type: timestamp
+      comment:
         type: string
-      startedAt:
-        type: timestamp
-      endedAt:
-        type: timestamp
-      userId:
-        type: string # 誰が（ユーザーIDまたはエージェントID）
-      userName:
-        type: string # 表示名（非正規化）
-      userIcon:
-        type: string # アイコンURL（非正規化）
-      createdAt:
+      createTime:
         type: server_timestamp
-      updatedAt:
+      updateTime:
         type: server_timestamp
 
   Member:
@@ -176,10 +173,9 @@ collections:
       work_topics:
         path: "users/{userID}/work_topics/{workTopicID}"
         model: WorkTopic
-
-  work_logs:
-    path: "work_logs/{workLogID}"
-    model: WorkLog
+      work_logs:
+        path: "users/{userID}/work_logs/{workLogID}"
+        model: WorkLog
 
   threads:
     path: "threads/{threadID}"

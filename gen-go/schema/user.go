@@ -10,6 +10,7 @@ import (
 const (
 	CollectionUsers       = "users"
 	CollectionWork_topics = "work_topics"
+	CollectionWork_logs   = "work_logs"
 )
 
 // UserPath returns the document path for a user.
@@ -25,6 +26,16 @@ func Work_topicCollectionPath(userID string) string {
 // Work_topicPath returns the document path for a work_topic.
 func Work_topicPath(userID string, workTopicID string) string {
 	return "users/" + userID + "/work_topics/" + workTopicID
+}
+
+// Work_logCollectionPath returns the collection path for work_logs.
+func Work_logCollectionPath(userID string) string {
+	return "users/" + userID + "/work_logs"
+}
+
+// Work_logPath returns the document path for a work_log.
+func Work_logPath(userID string, workLogID string) string {
+	return "users/" + userID + "/work_logs/" + workLogID
 }
 
 type User struct {
@@ -129,6 +140,73 @@ func (w *WorkTopic) GetID() string {
 	return w.ID
 }
 
+type WorkLog struct {
+	ID          string    `firestore:"-" json:"id" yaml:"id"`
+	WorkTopicId string    `firestore:"workTopicId" json:"workTopicId" yaml:"workTopicId"`
+	SkillIds    []string  `firestore:"skillIds" json:"skillIds" yaml:"skillIds"`
+	StartTime   time.Time `firestore:"startTime" json:"startTime" yaml:"startTime"`
+	EndTime     time.Time `firestore:"endTime" json:"endTime" yaml:"endTime"`
+	Comment     string    `firestore:"comment" json:"comment" yaml:"comment"`
+	CreateTime  time.Time `firestore:"createTime,serverTimestamp" json:"createTime" yaml:"createTime"`
+	UpdateTime  time.Time `firestore:"updateTime,serverTimestamp" json:"updateTime" yaml:"updateTime"`
+}
+
+func (w *WorkLog) GetWorkTopicId() string {
+	if w == nil {
+		return ""
+	}
+	return w.WorkTopicId
+}
+
+func (w *WorkLog) GetSkillIds() []string {
+	if w == nil {
+		return nil
+	}
+	return w.SkillIds
+}
+
+func (w *WorkLog) GetStartTime() time.Time {
+	if w == nil {
+		return time.Time{}
+	}
+	return w.StartTime
+}
+
+func (w *WorkLog) GetEndTime() time.Time {
+	if w == nil {
+		return time.Time{}
+	}
+	return w.EndTime
+}
+
+func (w *WorkLog) GetComment() string {
+	if w == nil {
+		return ""
+	}
+	return w.Comment
+}
+
+func (w *WorkLog) GetCreateTime() time.Time {
+	if w == nil {
+		return time.Time{}
+	}
+	return w.CreateTime
+}
+
+func (w *WorkLog) GetUpdateTime() time.Time {
+	if w == nil {
+		return time.Time{}
+	}
+	return w.UpdateTime
+}
+
+func (w *WorkLog) GetID() string {
+	if w == nil {
+		return ""
+	}
+	return w.ID
+}
+
 // UserFields contains field names for User.
 var UserFields = struct {
 	Id         string
@@ -159,6 +237,27 @@ var WorkTopicFields = struct {
 	Title:       "title",
 	Description: "description",
 	ImageUrl:    "imageUrl",
+	CreateTime:  "createTime",
+	UpdateTime:  "updateTime",
+}
+
+// WorkLogFields contains field names for WorkLog.
+var WorkLogFields = struct {
+	Id          string
+	WorkTopicId string
+	SkillIds    string
+	StartTime   string
+	EndTime     string
+	Comment     string
+	CreateTime  string
+	UpdateTime  string
+}{
+	Id:          "id",
+	WorkTopicId: "workTopicId",
+	SkillIds:    "skillIds",
+	StartTime:   "startTime",
+	EndTime:     "endTime",
+	Comment:     "comment",
 	CreateTime:  "createTime",
 	UpdateTime:  "updateTime",
 }

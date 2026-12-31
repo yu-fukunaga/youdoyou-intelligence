@@ -10,7 +10,7 @@ public class WorkLogStatsViewModel: ObservableObject {
   private var listener: (any ListenerHandle)?
 
   public var todayWorkLogs: [WorkLog] {
-    workLogs.filter { Calendar.current.isDateInToday($0.startedAt) }
+    workLogs.filter { Calendar.current.isDateInToday($0.startTime) }
   }
 
   public var currentHour: Int {
@@ -18,7 +18,7 @@ public class WorkLogStatsViewModel: ObservableObject {
   }
 
   public var todayTotal: (hours: Int, minutes: Int) {
-    let total = todayWorkLogs.reduce(0) { $0 + $1.endedAt.timeIntervalSince($1.startedAt) }
+    let total = todayWorkLogs.reduce(0) { $0 + $1.endTime.timeIntervalSince($1.startTime) }
     return (Int(total) / 3600, (Int(total) % 3600) / 60)
   }
 
@@ -27,12 +27,12 @@ public class WorkLogStatsViewModel: ObservableObject {
     var totals: [Int: TimeInterval] = [:]
 
     for workLog in todayWorkLogs {
-      var cursor = workLog.startedAt
-      while cursor < workLog.endedAt {
+      var cursor = workLog.startTime
+      while cursor < workLog.endTime {
         let hour = calendar.component(.hour, from: cursor)
         let hourStart = calendar.date(bySettingHour: hour, minute: 0, second: 0, of: cursor) ?? cursor
-        let nextHourStart = calendar.date(byAdding: .hour, value: 1, to: hourStart) ?? workLog.endedAt
-        let segmentEnd = min(workLog.endedAt, nextHourStart)
+        let nextHourStart = calendar.date(byAdding: .hour, value: 1, to: hourStart) ?? workLog.endTime
+        let segmentEnd = min(workLog.endTime, nextHourStart)
 
         totals[hour, default: 0] += segmentEnd.timeIntervalSince(cursor)
         cursor = segmentEnd

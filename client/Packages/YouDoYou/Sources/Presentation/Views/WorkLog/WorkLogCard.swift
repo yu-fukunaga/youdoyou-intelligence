@@ -3,11 +3,13 @@ import SwiftUI
 
 struct WorkLogCard: View {
   @EnvironmentObject var appState: AppState
+  @EnvironmentObject var authState: AuthState
+
   let workLog: WorkLog
   let repository: any WorkLogRepositoryProtocol
 
   private var durationText: String {
-    let seconds = workLog.endedAt.timeIntervalSince(workLog.startedAt)
+    let seconds = workLog.endTime.timeIntervalSince(workLog.startTime)
     let hours = Int(seconds) / 3600
     let minutes = Int(seconds) % 3600 / 60
     return "\(hours)h \(minutes)m"
@@ -17,7 +19,7 @@ struct WorkLogCard: View {
     let formatter = DateFormatter()
     formatter.dateFormat = "yyyy/MM/dd (EEE) HH:mm"
     formatter.locale = Locale(identifier: "ja_JP")
-    return formatter.string(from: workLog.startedAt)
+    return formatter.string(from: workLog.startTime)
   }
 
   private var workTopic: WorkTopic? {
@@ -35,7 +37,9 @@ struct WorkLogCard: View {
       VStack(alignment: .leading, spacing: 12) {
         // User
         HStack {
-          if let url = URL(string: workLog.userIcon), !workLog.userIcon.isEmpty {
+          if let url = URL(string: authState.user?.photoURL?.absoluteString ?? ""),
+            !(authState.user?.photoURL?.absoluteString ?? "").isEmpty
+          {
             AsyncImage(url: url) { image in
               image
                 .resizable()
@@ -53,7 +57,7 @@ struct WorkLogCard: View {
               .frame(width: 32, height: 32)
           }
           VStack(alignment: .leading, spacing: 2) {
-            Text(workLog.userName)
+            Text(authState.user?.displayName ?? "ユーザー")
               .font(.subheadline)
               .fontWeight(.medium)
             Text(formattedDate)
@@ -94,7 +98,7 @@ struct WorkLogCard: View {
                 .foregroundColor(.secondary)
               }
 
-              Text(workLog.content)
+              Text(workLog.comment)
                 .font(.body)
                 .foregroundColor(.primary)
             }

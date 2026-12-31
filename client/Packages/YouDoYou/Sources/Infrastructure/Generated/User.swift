@@ -23,6 +23,18 @@ public enum WorkTopicCollection {
   }
 }
 
+public enum WorkLogCollection {
+  public static let name = "work_logs"
+
+  public static func collectionPath(_ userID: String) -> String {
+    "users/\(userID)/work_logs"
+  }
+
+  public static func documentPath(_ userID: String, _ workLogID: String) -> String {
+    "users/\(userID)/work_logs/\(workLogID)"
+  }
+}
+
 public enum UserFields {
   public static let id = "id"
   public static let name = "name"
@@ -76,5 +88,41 @@ public struct WorkTopic: Codable, Identifiable, Sendable {
     self.title = title
     self.description = description
     self.imageUrl = imageUrl
+  }
+}
+
+public enum WorkLogFields {
+  public static let id = "id"
+  public static let workTopicId = "workTopicId"
+  public static let skillIds = "skillIds"
+  public static let startTime = "startTime"
+  public static let endTime = "endTime"
+  public static let comment = "comment"
+  public static let createTime = "createTime"
+  public static let updateTime = "updateTime"
+}
+
+public struct WorkLog: Codable, Identifiable, Sendable {
+  @DocumentID public var id: String?
+  public var workTopicId: String
+  public var skillIds: [String]
+  public var startTime: Date
+  public var endTime: Date
+  public var comment: String
+  @ServerTimestamp public var createTime: Date?
+  @ServerTimestamp public var updateTime: Date?
+
+  public init(
+    workTopicId: String,
+    skillIds: [String] = [],
+    startTime: Date,
+    endTime: Date,
+    comment: String
+  ) {
+    self.workTopicId = workTopicId
+    self.skillIds = skillIds
+    self.startTime = startTime
+    self.endTime = endTime
+    self.comment = comment
   }
 }

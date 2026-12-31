@@ -9,28 +9,26 @@ extension WorkLog {
     return Domain.WorkLog(
       id: id,
       workTopicId: workTopicId,
-      content: content,
-      startedAt: startedAt,
-      endedAt: endedAt,
-      userId: userId,
-      userName: userName,
-      userIcon: userIcon,
-      createdAt: createdAt,
-      updatedAt: updatedAt
+      skillIds: skillIds,
+      startTime: startTime,
+      endTime: endTime,
+      comment: comment,
+      createTime: createTime,
+      updateTime: updateTime
     )
   }
 }
 
 extension Domain.WorkLog {
   func toDTO() -> WorkLog {
-    WorkLog(
+    var dto = WorkLog(
       workTopicId: workTopicId,
-      content: content,
-      startedAt: startedAt,
-      endedAt: endedAt,
-      userId: userId,
-      userName: userName,
-      userIcon: userIcon
+      skillIds: skillIds,
+      startTime: startTime,
+      endTime: endTime,
+      comment: comment,
     )
+    dto.createTime = createTime
+    return dto
   }
 }
