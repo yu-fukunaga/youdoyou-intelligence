@@ -5,9 +5,12 @@ import SwiftUI
 struct MainView: View {
   @State private var workLogRepository: WorkLogRepository
 
-  @StateObject private var appState = AppState(workTopicRepository: WorkTopicRepository())
+  @StateObject private var appState: AppState
 
   init(uid: String) {
+    _appState = StateObject(
+      wrappedValue: AppState(workTopicRepository: WorkTopicRepository(uid: uid))
+    )
     self.workLogRepository = WorkLogRepository()
   }
 

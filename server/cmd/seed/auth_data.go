@@ -1,8 +1,11 @@
 package main
 
+// seedUserID is the user who owns the seeded user-scoped collections.
+const seedUserID = "demo-user-001"
+
 var authUserSeeds = []SeedAuthUser{
 	{
-		UID:         "demo-user-001",
+		UID:         seedUserID,
 		Email:       "test@example.com",
 		Password:    "password",
 		DisplayName: "Test User",

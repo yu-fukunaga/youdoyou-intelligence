@@ -46,7 +46,7 @@ var collectionsMap = map[string]CollectionConfig{
 		Seed: seedCollectionGeneric[schema.WorkLog],
 	},
 	schema.CollectionWork_topics: {
-		Path: schema.Work_topicPath,
+		Path: func(id string) string { return schema.Work_topicPath(seedUserID, id) },
 		Seed: seedCollectionGeneric[schema.WorkTopic],
 	},
 }
