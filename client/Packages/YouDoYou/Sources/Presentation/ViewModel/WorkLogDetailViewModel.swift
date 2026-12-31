@@ -17,7 +17,7 @@ public class WorkLogDetailViewModel: ObservableObject {
   private let repository: any WorkLogRepositoryProtocol
 
   public var isEdited: Bool {
-    content != workLog.content || startDate != workLog.startedAt || endDate != workLog.endedAt
+    content != workLog.comment || startDate != workLog.startTime || endDate != workLog.endTime
   }
 
   public var isValid: Bool {
@@ -31,9 +31,9 @@ public class WorkLogDetailViewModel: ObservableObject {
   ) {
     self.workLog = workLog
     self.repository = repository
-    self.content = workLog.content
-    self.startDate = workLog.startedAt
-    self.endDate = workLog.endedAt
+    self.content = workLog.comment
+    self.startDate = workLog.startTime
+    self.endDate = workLog.endTime
     self.workTopic = appState.workTopics.first { $0.id == workLog.workTopicId }
   }
 
@@ -54,9 +54,9 @@ public class WorkLogDetailViewModel: ObservableObject {
     }
 
     var updated = workLog
-    updated.content = content
-    updated.startedAt = startDate
-    updated.endedAt = endDate
+    updated.comment = content
+    updated.startTime = startDate
+    updated.endTime = endDate
 
     do {
       try await repository.update(updated)

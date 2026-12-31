@@ -9,13 +9,10 @@ import Observation
 #endif
 
 public enum WorkLogDraftStoreError: LocalizedError {
-  case notLoggedIn
   case invalidTimeRange
 
   public var errorDescription: String? {
     switch self {
-    case .notLoggedIn:
-      return "ログインしてください"
     case .invalidTimeRange:
       return "終了時間は開始時間より後に設定してください"
     }
@@ -29,15 +26,15 @@ public final class WorkLogDraftStore {
   public var endDate: Date?
   public var displayTime = "0:00:00"
   public var activeWorkTopicId: String?
-  public var content: String = "" {
+  public var comment: String = "" {
     didSet {
       if isRunning {
-        UserDefaults.standard.set(content, forKey: Keys.content)
+        UserDefaults.standard.set(comment, forKey: Keys.comment)
       }
     }
   }
 
-  private let repository: any WorkLogRepositoryProtocol
+  private let workLogRepository: any WorkLogRepositoryProtocol
   private let authRepository: any AuthRepositoryProtocol
 
   private var timerPublisher: AnyCancellable?
@@ -58,16 +55,16 @@ public final class WorkLogDraftStore {
       private static let prefix = ""
     #endif
 
+    static let userId = prefix + "timerUserId"
     static let startDate = prefix + "timerStartedAt"
     static let workTopicId = prefix + "timerWorkTopicId"
     static let workTopicTitle = prefix + "timerWorkTopicTitle"
-    static let content = prefix + "timerContent"
+    static let comment = prefix + "timerComment"
   }
 
-  public init(repository: any WorkLogRepositoryProtocol, authRepository: any AuthRepositoryProtocol) {
-    self.repository = repository
+  public init(workLogRepository: any WorkLogRepositoryProtocol, authRepository: any AuthRepositoryProtocol) {
+    self.workLogRepository = workLogRepository
     self.authRepository = authRepository
-    restore()
   }
 
   public func start(workTopicId: String) {
@@ -76,8 +73,10 @@ public final class WorkLogDraftStore {
     activeWorkTopicId = workTopicId
 
     // 永続化
+    UserDefaults.standard.set(authRepository.currentUser?.id, forKey: Keys.userId)
     UserDefaults.standard.set(now, forKey: Keys.startDate)
     UserDefaults.standard.set(workTopicId, forKey: Keys.workTopicId)
+    UserDefaults.standard.set(comment, forKey: Keys.comment)
 
     startTicking()
   }
@@ -119,9 +118,6 @@ public final class WorkLogDraftStore {
   }
 
   public func post() async throws {
-    guard let user = authRepository.currentUser else {
-      throw WorkLogDraftStoreError.notLoggedIn
-    }
     guard let start = startDate, let end = endDate, start < end else {
       throw WorkLogDraftStoreError.invalidTimeRange
     }
@@ -131,15 +127,12 @@ public final class WorkLogDraftStore {
 
     let workLog = WorkLog(
       workTopicId: workTopicId,
-      content: content,
-      startedAt: start,
-      endedAt: end,
-      userId: user.id,
-      userName: user.displayName ?? "ユーザー",
-      userIcon: user.photoURL?.absoluteString ?? ""
+      startTime: start,
+      endTime: end,
+      comment: comment,
     )
 
-    try await repository.add(workLog)
+    try await workLogRepository.add(workLog)
     reset()
   }
 
@@ -154,7 +147,7 @@ public final class WorkLogDraftStore {
     endLiveActivity()
   }
 
-  private func endLiveActivity() {
+  public func endLiveActivity() {
     #if os(iOS)
       Task {
         for activity in ActivityKit.Activity<TimerLiveActivityAttributes>.activities {
@@ -165,15 +158,17 @@ public final class WorkLogDraftStore {
   }
 
   // アプリ起動時に復元
-  private func restore() {
+  public func restore() {
     guard
+      let userId = UserDefaults.standard.string(forKey: Keys.userId),
+      userId == authRepository.currentUser?.id,
       let startDate = UserDefaults.standard.object(forKey: Keys.startDate) as? Date,
       let workTopicId = UserDefaults.standard.string(forKey: Keys.workTopicId)
     else { return }
 
     self.startDate = startDate
     self.activeWorkTopicId = workTopicId
-    self.content = UserDefaults.standard.string(forKey: Keys.content) ?? ""
+    self.comment = UserDefaults.standard.string(forKey: Keys.comment) ?? ""
     startTicking()
 
     var hasNoActiveLiveActivity = false
@@ -195,10 +190,11 @@ public final class WorkLogDraftStore {
   }
 
   private func clearPersisted() {
+    UserDefaults.standard.removeObject(forKey: Keys.userId)
     UserDefaults.standard.removeObject(forKey: Keys.startDate)
     UserDefaults.standard.removeObject(forKey: Keys.workTopicId)
     UserDefaults.standard.removeObject(forKey: Keys.workTopicTitle)
-    UserDefaults.standard.removeObject(forKey: Keys.content)
+    UserDefaults.standard.removeObject(forKey: Keys.comment)
   }
 
   private func updateDisplayTime(currentDate: Date) {

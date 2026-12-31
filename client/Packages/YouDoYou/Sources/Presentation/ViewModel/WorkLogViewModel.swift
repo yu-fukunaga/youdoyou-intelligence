@@ -10,11 +10,11 @@ public class WorkLogViewModel: ObservableObject {
   private var listener: (any ListenerHandle)?
 
   public var todayWorkLogs: [WorkLog] {
-    workLogs.filter { Calendar.current.isDateInToday($0.startedAt) }
+    workLogs.filter { Calendar.current.isDateInToday($0.startTime) }
   }
 
   public var pastWorkLogs: [WorkLog] {
-    workLogs.filter { !Calendar.current.isDateInToday($0.startedAt) }
+    workLogs.filter { !Calendar.current.isDateInToday($0.startTime) }
   }
 
   public init(repository: any WorkLogRepositoryProtocol) {

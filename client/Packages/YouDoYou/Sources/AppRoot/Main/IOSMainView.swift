@@ -1,43 +1,26 @@
-import Domain
 import Infrastructure
 import Presentation
 import SwiftUI
 
-public struct RootView: View {
-  @StateObject private var authState = AuthState(repository: AuthRepository())
-  @State private var workLogDraftStore = WorkLogDraftStore(
-    repository: WorkLogRepository(),
-    authRepository: AuthRepository()
-  )
-  @StateObject private var appState = AppState(workTopicRepository: WorkTopicRepository())
-  @State private var workLogRepository = WorkLogRepository()
+struct IOSMainView: View {
+  let workLogRepository: WorkLogRepository
+  @State private var workLogDraftStore: WorkLogDraftStore
+  @EnvironmentObject private var appState: AppState
   @StateObject private var navigationState = NavigationState()
   @State private var selectedTab = 0
 
-  public init() {}
-
-  public var body: some View {
-    Group {
-      if authState.isLoading {
-        ProgressView()
-      }
-      else if authState.isAuthenticated {
-        #if os(macOS)
-          SidebarView()
-        #else
-          mainContent
-        #endif
-      }
-      else {
-        LoginView()
-      }
-    }
-    .environmentObject(authState)
-    .onAppear { authState.start() }
-    .onDisappear { authState.stop() }
+  init(workLogRepository: WorkLogRepository) {
+    self.workLogRepository = workLogRepository
+    self._workLogDraftStore = State(
+      initialValue: WorkLogDraftStore(
+        workLogRepository: workLogRepository,
+        authRepository: AuthRepository()
+      )
+    )
   }
 
-  private var mainContent: some View {
+  var body: some View {
+
     ZStack(alignment: .bottom) {
       TabView(selection: $selectedTab) {
         NavigationStack {
@@ -62,12 +45,7 @@ public struct RootView: View {
       .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("navigateToWorkLogs"))) { _ in
         selectedTab = 0
       }
-      .onAppear {
-        appState.start()
-      }
-      .onDisappear {
-        appState.stop()
-      }
+
       .background(Color.systemGroupedBackground)
 
       if workLogDraftStore.isRunning {
@@ -89,6 +67,12 @@ public struct RootView: View {
     }
     .sheet(isPresented: $navigationState.isShowingSettings) {
       SettingsView()
+    }
+    .onAppear {
+      workLogDraftStore.restore()
+    }
+    .onDisappear {
+      workLogDraftStore.endLiveActivity()
     }
   }
 }

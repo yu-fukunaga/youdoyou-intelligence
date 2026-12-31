@@ -42,11 +42,11 @@ var collectionsMap = map[string]CollectionConfig{
 		Seed: seedCollectionGeneric[schema.Thread],
 	},
 	schema.CollectionWork_logs: {
-		Path: schema.Work_logPath,
+		Path: func(id string) string { return schema.Work_logPath(seedUserID, id) },
 		Seed: seedCollectionGeneric[schema.WorkLog],
 	},
 	schema.CollectionWork_topics: {
-		Path: schema.Work_topicPath,
+		Path: func(id string) string { return schema.Work_topicPath(seedUserID, id) },
 		Seed: seedCollectionGeneric[schema.WorkTopic],
 	},
 }

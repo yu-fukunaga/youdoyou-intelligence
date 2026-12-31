@@ -281,7 +281,7 @@ class ReportViewModel: ObservableObject {
 
   var headerTotalDuration: TimeInterval {
     filteredWorkLogs.reduce(0) {
-      $0 + $1.endedAt.timeIntervalSince($1.startedAt)
+      $0 + $1.endTime.timeIntervalSince($1.startTime)
     }
   }
 
@@ -320,7 +320,7 @@ class ReportViewModel: ObservableObject {
 
       let bucket = realBuckets[index]
       let inBucket = workLogs.filter {
-        $0.startedAt < bucket.end && bucket.start < $0.endedAt
+        $0.startTime < bucket.end && bucket.start < $0.endTime
       }
 
       let grouped = barChartSegments(inBucket, in: bucket, workTopics: workTopics)
@@ -411,8 +411,8 @@ class ReportViewModel: ObservableObject {
     workLog: WorkLog,
     in bucket: DateInterval
   ) -> TimeInterval {
-    let start = max(workLog.startedAt, bucket.start)
-    let end = min(workLog.endedAt, bucket.end)
+    let start = max(workLog.startTime, bucket.start)
+    let end = min(workLog.endTime, bucket.end)
     return max(0, end.timeIntervalSince(start))
   }
 

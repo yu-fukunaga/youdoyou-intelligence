@@ -29,6 +29,24 @@ models:
       totalTokens:
         type: integer
 
+  # ユーザー（すべてのデータの持ち主）
+  User:
+    fields:
+      id:
+        type: id # Firebase Auth の uid
+      name:
+        type: string
+      iconUrl:
+        type: string
+        optional: true
+      timeZone:
+        type: string
+        description: "IANA time zone name, e.g. Asia/Tokyo"
+      createTime:
+        type: server_timestamp
+      updateTime:
+        type: server_timestamp
+
   WorkTopic:
     fields:
       id:
@@ -41,9 +59,9 @@ models:
       imageUrl:
         type: string
         optional: true
-      createdAt:
+      createTime:
         type: server_timestamp
-      updatedAt:
+      updateTime:
         type: server_timestamp
 
   # ワークログ（タイムラインに流れる実体）
@@ -53,21 +71,18 @@ models:
         type: id
       workTopicId:
         type: string
-      content:
+      skillIds:
+        type: array
+        item_type: string
+      startTime:
+        type: timestamp
+      endTime:
+        type: timestamp
+      comment:
         type: string
-      startedAt:
-        type: timestamp
-      endedAt:
-        type: timestamp
-      userId:
-        type: string # 誰が（ユーザーIDまたはエージェントID）
-      userName:
-        type: string # 表示名（非正規化）
-      userIcon:
-        type: string # アイコンURL（非正規化）
-      createdAt:
+      createTime:
         type: server_timestamp
-      updatedAt:
+      updateTime:
         type: server_timestamp
 
   Member:
@@ -151,9 +166,16 @@ models:
 # 2. コレクション定義 (パス生成ロジックになるもの)
 # ---------------------------------------------------------
 collections:
-  work_logs:
-    path: "work_logs/{workLogID}"
-    model: WorkLog
+  users:
+    path: "users/{userID}"
+    model: User
+    subcollections:
+      work_topics:
+        path: "users/{userID}/work_topics/{workTopicID}"
+        model: WorkTopic
+      work_logs:
+        path: "users/{userID}/work_logs/{workLogID}"
+        model: WorkLog
 
   threads:
     path: "threads/{threadID}"
@@ -168,7 +190,3 @@ collections:
   members:
     path: "members/{memberId}"
     model: Member
-
-  work_topics:
-    path: "work_topics/{workTopicID}"
-    model: WorkTopic

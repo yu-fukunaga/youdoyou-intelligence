@@ -3,11 +3,12 @@ import SwiftUI
 
 struct WorkLogDetailView: View {
   @Environment(\.dismiss) var dismiss
+  @EnvironmentObject var authState: AuthState
   @StateObject var viewModel: WorkLogDetailViewModel
   @State private var isShowingEdit = false
 
   private var durationText: String {
-    let seconds = viewModel.workLog.endedAt.timeIntervalSince(viewModel.workLog.startedAt)
+    let seconds = viewModel.workLog.endTime.timeIntervalSince(viewModel.workLog.startTime)
     let hours = Int(seconds) / 3600
     let minutes = Int(seconds) % 3600 / 60
     return "\(hours)h \(minutes)m"
@@ -17,7 +18,7 @@ struct WorkLogDetailView: View {
     let formatter = DateFormatter()
     formatter.dateFormat = "yyyy/MM/dd (EEE) HH:mm"
     formatter.locale = Locale(identifier: "ja_JP")
-    return formatter.string(from: viewModel.workLog.startedAt)
+    return formatter.string(from: viewModel.workLog.startTime)
   }
 
   var body: some View {
@@ -30,7 +31,7 @@ struct WorkLogDetailView: View {
             .fill(Color.systemGray5)
             .frame(width: 40, height: 40)
           VStack(alignment: .leading, spacing: 2) {
-            Text(viewModel.workLog.userName)
+            Text(authState.user?.displayName ?? "ユーザー")
               .font(.subheadline)
               .fontWeight(.medium)
             Text(formattedDate)
@@ -63,7 +64,7 @@ struct WorkLogDetailView: View {
               .foregroundColor(.secondary)
             }
 
-            Text(viewModel.workLog.content)
+            Text(viewModel.workLog.comment)
               .font(.body)
               .foregroundColor(.primary)
           }

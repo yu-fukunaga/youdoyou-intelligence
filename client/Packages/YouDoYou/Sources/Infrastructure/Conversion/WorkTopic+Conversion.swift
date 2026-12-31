@@ -11,18 +11,20 @@ extension WorkTopic {
       title: title,
       description: description,
       imageUrl: imageUrl,
-      createdAt: createdAt,
-      updatedAt: updatedAt
+      createTime: createTime,
+      updateTime: updateTime
     )
   }
 }
 
 extension Domain.WorkTopic {
   func toDTO() -> WorkTopic {
-    WorkTopic(
+    var dto = WorkTopic(
       title: title,
       description: description,
-      imageUrl: imageUrl
+      imageUrl: imageUrl,
     )
+    dto.createTime = createTime
+    return dto
   }
 }
