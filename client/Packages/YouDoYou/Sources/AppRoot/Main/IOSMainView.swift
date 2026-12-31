@@ -71,5 +71,8 @@ struct IOSMainView: View {
     .onAppear {
       workLogDraftStore.restore()
     }
+    .onDisappear {
+      workLogDraftStore.endLiveActivity()
+    }
   }
 }

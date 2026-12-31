@@ -147,7 +147,7 @@ public final class WorkLogDraftStore {
     endLiveActivity()
   }
 
-  private func endLiveActivity() {
+  public func endLiveActivity() {
     #if os(iOS)
       Task {
         for activity in ActivityKit.Activity<TimerLiveActivityAttributes>.activities {
