@@ -7,7 +7,7 @@ struct IOSMainView: View {
   @State private var workTopicStore: WorkTopicStore
   @State private var workLogStore: WorkLogStore
   @State private var workLogDraftStore: WorkLogDraftStore
-  @StateObject private var navigationState = NavigationState()
+  @State private var isShowingWorkLogCreate = false
   @State private var selectedTab = 0
 
   init(uid: String) {
@@ -47,7 +47,6 @@ struct IOSMainView: View {
         }
         .tag(1)
       }
-      .environmentObject(navigationState)
       .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("navigateToWorkLogs"))) { _ in
         selectedTab = 0
       }
@@ -56,19 +55,16 @@ struct IOSMainView: View {
 
       if workLogDraftStore.isRunning {
         TimerBanner {
-          navigationState.isShowingWorkLogCreate = true
+          isShowingWorkLogCreate = true
         }
         .padding(.horizontal, 16)
         .padding(.bottom, 80)
       }
     }
-    .sheet(isPresented: $navigationState.isShowingWorkLogCreate) {
+    .sheet(isPresented: $isShowingWorkLogCreate) {
       if let workTopicId = workLogDraftStore.activeWorkTopicId {
         WorkLogCreateView(workTopicId: workTopicId)
       }
-    }
-    .sheet(isPresented: $navigationState.isShowingSettings) {
-      SettingsView()
     }
     .environment(workTopicStore)
     .environment(workLogStore)
