@@ -26,8 +26,8 @@ final class YouDoYouClientUITests: XCTestCase {
 
     signInButton.tap()
 
-    XCTAssertTrue(app.tabBars.buttons["Home"].waitForExistence(timeout: 10))
-    attachScreenshot(of: app, named: "2. Home")
+    XCTAssertTrue(app.tabBars.buttons["Work"].waitForExistence(timeout: 10))
+    attachScreenshot(of: app, named: "2. Work")
   }
 
   @MainActor

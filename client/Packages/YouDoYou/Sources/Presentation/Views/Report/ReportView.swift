@@ -32,11 +32,6 @@ public struct ReportView: View {
       .toolbarBackground(.hidden, for: .navigationBar)
     #endif
     .background(Color.systemGroupedBackground)
-    .toolbar {
-      ToolbarItem(placement: .primaryAction) {
-        UserIconButton()
-      }
-    }
     .task {
       await viewModel.loadIfNeeded()
     }

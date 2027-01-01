@@ -2,27 +2,50 @@ import SwiftUI
 
 public struct SettingsView: View {
   @Environment(AuthStore.self) private var authStore
+  @Environment(\.dismiss) private var dismiss
+  @State private var isConfirmingSignOut = false
 
   public init() {}
 
   public var body: some View {
-    List {
-      Section("System") {
-        HStack {
-          Text("Version")
-          Spacer()
-          Text("1.0.0").foregroundColor(.secondary)
+    NavigationStack {
+      List {
+        Section("アカウント") {
+          if let email = authStore.user?.email {
+            LabeledContent("メールアドレス", value: email)
+          }
+
+          Button("サインアウト", role: .destructive) {
+            isConfirmingSignOut = true
+          }
+          .confirmationDialog(
+            "サインアウトしますか？",
+            isPresented: $isConfirmingSignOut,
+            titleVisibility: .visible
+          ) {
+            Button("サインアウト", role: .destructive) {
+              try? authStore.signOut()
+            }
+          }
+        }
+
+        Section("このアプリについて") {
+          LabeledContent("バージョン", value: appVersion)
         }
       }
-
-      Section {
-        Button(role: .destructive) {
-          try? authStore.signOut()
-        } label: {
-          Text("Sign Out")
+      .navigationTitle("設定")
+      .toolbarTitleDisplayMode(.inline)
+      .toolbar {
+        ToolbarItem(placement: .confirmationAction) {
+          Button("完了") {
+            dismiss()
+          }
         }
       }
     }
-    .navigationTitle("Settings")
+  }
+
+  private var appVersion: String {
+    Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
   }
 }

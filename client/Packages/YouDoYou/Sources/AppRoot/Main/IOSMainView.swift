@@ -8,7 +8,7 @@ struct IOSMainView: View {
   @State private var workLogStore: WorkLogStore
   @State private var workLogDraftStore: WorkLogDraftStore
   @State private var isShowingWorkLogCreate = false
-  @State private var selectedTab = 0
+  @State private var selectedTab: MainTab = .work
 
   init(uid: String) {
     let workLogRepository = WorkLogRepository(uid: uid)
@@ -31,24 +31,32 @@ struct IOSMainView: View {
 
     ZStack(alignment: .bottom) {
       TabView(selection: $selectedTab) {
-        NavigationStack {
-          HomeView(workLogRepository: workLogRepository)
+        Tab("Work", systemImage: "stopwatch", value: .work) {
+          NavigationStack {
+            WorkView(workLogRepository: workLogRepository)
+          }
         }
-        .tabItem {
-          Label("Home", systemImage: "house")
-        }
-        .tag(0)
 
-        NavigationStack {
-          ReportView(repository: workLogRepository)
+        Tab("Threads", systemImage: "bubble.left", value: .threads) {
+          NavigationStack {
+            ComingSoonView(title: "Threads")
+          }
         }
-        .tabItem {
-          Label("Reports", systemImage: "chart.bar.xaxis")
+
+        Tab("You", systemImage: "person", value: .you) {
+          NavigationStack {
+            ComingSoonView(title: "You")
+          }
         }
-        .tag(1)
+
+        Tab("AI Office", systemImage: "building.2", value: .aiOffice) {
+          NavigationStack {
+            ComingSoonView(title: "AI Office")
+          }
+        }
       }
       .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("navigateToWorkLogs"))) { _ in
-        selectedTab = 0
+        selectedTab = .work
       }
 
       .background(Color.systemGroupedBackground)
@@ -80,4 +88,11 @@ struct IOSMainView: View {
       workLogDraftStore.endLiveActivity()
     }
   }
+}
+
+private enum MainTab {
+  case work
+  case threads
+  case you
+  case aiOffice
 }

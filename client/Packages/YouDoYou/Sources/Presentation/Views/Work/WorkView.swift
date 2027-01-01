@@ -1,7 +1,7 @@
 import Domain
 import SwiftUI
 
-public struct HomeView: View {
+public struct WorkView: View {
   private let workLogRepository: any WorkLogRepositoryProtocol
 
   public init(workLogRepository: any WorkLogRepositoryProtocol) {
@@ -10,7 +10,7 @@ public struct HomeView: View {
 
   public var body: some View {
     VStack(alignment: .leading, spacing: 24) {
-      HomeCard {
+      WorkCard {
         SectionHeaderLink(
           title: "アクティビティ",
           systemImage: "flame.fill",
@@ -22,7 +22,7 @@ public struct HomeView: View {
         WorkLogStatsContent()
       }
 
-      HomeCard(verticalPadding: 12) {
+      WorkCard(verticalPadding: 12) {
         HStack(spacing: 6) {
           Image(systemName: "square.and.pencil")
           Text("記録する")
@@ -37,13 +37,18 @@ public struct HomeView: View {
       Spacer()
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-    .navigationTitle("Home")
+    .navigationTitle("Work")
     .toolbarTitleDisplayMode(.automatic)
+    .toolbar {
+      ToolbarItem(placement: .primaryAction) {
+        UserIconButton()
+      }
+    }
     .background(Color.systemGroupedBackground)
   }
 }
 
-struct HomeCard<Header: View, Content: View>: View {
+struct WorkCard<Header: View, Content: View>: View {
   var verticalPadding: CGFloat = 16
   @ViewBuilder var header: Header
   @ViewBuilder var content: Content
