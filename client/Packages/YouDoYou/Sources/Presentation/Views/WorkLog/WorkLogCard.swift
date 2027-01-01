@@ -3,7 +3,7 @@ import SwiftUI
 
 struct WorkLogCard: View {
   @Environment(WorkTopicStore.self) var workTopicStore
-  @EnvironmentObject var authState: AuthState
+  @Environment(AuthStore.self) var authStore
 
   let workLog: WorkLog
   let repository: any WorkLogRepositoryProtocol
@@ -37,8 +37,8 @@ struct WorkLogCard: View {
       VStack(alignment: .leading, spacing: 12) {
         // User
         HStack {
-          if let url = URL(string: authState.user?.photoURL?.absoluteString ?? ""),
-            !(authState.user?.photoURL?.absoluteString ?? "").isEmpty
+          if let url = URL(string: authStore.user?.photoURL?.absoluteString ?? ""),
+            !(authStore.user?.photoURL?.absoluteString ?? "").isEmpty
           {
             AsyncImage(url: url) { image in
               image
@@ -57,7 +57,7 @@ struct WorkLogCard: View {
               .frame(width: 32, height: 32)
           }
           VStack(alignment: .leading, spacing: 2) {
-            Text(authState.user?.displayName ?? "ユーザー")
+            Text(authStore.user?.displayName ?? "ユーザー")
               .font(.subheadline)
               .fontWeight(.medium)
             Text(formattedDate)

@@ -4,16 +4,16 @@ import Presentation
 import SwiftUI
 
 public struct RootView: View {
-  @StateObject private var authState = AuthState(repository: AuthRepository())
+  @State private var authStore = AuthStore(repository: AuthRepository())
 
   public init() {}
 
   public var body: some View {
     Group {
-      if authState.isLoading {
+      if authStore.isLoading {
         ProgressView()
       }
-      else if let user = authState.user {
+      else if let user = authStore.user {
         Group {
           #if os(macOS)
             MacOSMainView(uid: user.id)
@@ -27,9 +27,9 @@ public struct RootView: View {
         LoginView()
       }
     }
-    .environmentObject(authState)
-    .onAppear { authState.start() }
-    .onDisappear { authState.stop() }
+    .environment(authStore)
+    .onAppear { authStore.start() }
+    .onDisappear { authStore.stop() }
   }
 
 }

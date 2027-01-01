@@ -3,7 +3,7 @@ import SwiftUI
 
 struct WorkLogDetailView: View {
   @Environment(\.dismiss) var dismiss
-  @EnvironmentObject var authState: AuthState
+  @Environment(AuthStore.self) var authStore
   @StateObject var viewModel: WorkLogDetailViewModel
   @State private var isShowingEdit = false
 
@@ -31,7 +31,7 @@ struct WorkLogDetailView: View {
             .fill(Color.systemGray5)
             .frame(width: 40, height: 40)
           VStack(alignment: .leading, spacing: 2) {
-            Text(authState.user?.displayName ?? "ユーザー")
+            Text(authStore.user?.displayName ?? "ユーザー")
               .font(.subheadline)
               .fontWeight(.medium)
             Text(formattedDate)

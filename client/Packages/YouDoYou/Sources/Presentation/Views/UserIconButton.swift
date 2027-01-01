@@ -2,13 +2,13 @@ import SwiftUI
 
 struct UserIconButton: View {
   @EnvironmentObject var navigationState: NavigationState
-  @EnvironmentObject var authState: AuthState
+  @Environment(AuthStore.self) var authStore
 
   var body: some View {
     Button {
       navigationState.isShowingSettings = true
     } label: {
-      if let photoURL = authState.user?.photoURL {
+      if let photoURL = authStore.user?.photoURL {
         AsyncImage(url: photoURL) { image in
           image
             .resizable()

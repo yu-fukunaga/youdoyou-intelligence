@@ -1,11 +1,11 @@
 import Domain
-import Foundation
-import SwiftUI
+import Observation
 
+@Observable
 @MainActor
-public class AuthState: ObservableObject {
-  @Published public private(set) var user: User?
-  @Published public private(set) var isLoading = true
+public final class AuthStore {
+  public private(set) var user: User?
+  public private(set) var isLoading = true
 
   private let repository: any AuthRepositoryProtocol
   private var listener: (any ListenerHandle)?
