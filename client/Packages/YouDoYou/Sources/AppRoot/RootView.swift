@@ -14,7 +14,14 @@ public struct RootView: View {
         ProgressView()
       }
       else if let user = authState.user {
-        MainView(uid: user.id).id(user.id)
+        Group {
+          #if os(macOS)
+            MacOSMainView(uid: user.id)
+          #else
+            IOSMainView(uid: user.id)
+          #endif
+        }
+        .id(user.id)
       }
       else {
         LoginView()

@@ -3,14 +3,18 @@ import Presentation
 import SwiftUI
 
 struct IOSMainView: View {
-  let workLogRepository: WorkLogRepository
+  private let workLogRepository: WorkLogRepository
+  @State private var workTopicStore: WorkTopicStore
   @State private var workLogDraftStore: WorkLogDraftStore
-  @Environment(WorkTopicStore.self) private var workTopicStore
   @StateObject private var navigationState = NavigationState()
   @State private var selectedTab = 0
 
-  init(workLogRepository: WorkLogRepository) {
+  init(uid: String) {
+    let workLogRepository = WorkLogRepository(uid: uid)
     self.workLogRepository = workLogRepository
+    self._workTopicStore = State(
+      initialValue: WorkTopicStore(workTopicRepository: WorkTopicRepository(uid: uid))
+    )
     self._workLogDraftStore = State(
       initialValue: WorkLogDraftStore(
         workLogRepository: workLogRepository,
@@ -39,8 +43,6 @@ struct IOSMainView: View {
         }
         .tag(1)
       }
-      .environment(workLogDraftStore)
-      .environment(workTopicStore)
       .environmentObject(navigationState)
       .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("navigateToWorkLogs"))) { _ in
         selectedTab = 0
@@ -52,8 +54,6 @@ struct IOSMainView: View {
         TimerBanner {
           navigationState.isShowingWorkLogCreate = true
         }
-        .environment(workLogDraftStore)
-        .environment(workTopicStore)
         .padding(.horizontal, 16)
         .padding(.bottom, 80)
       }
@@ -61,17 +61,19 @@ struct IOSMainView: View {
     .sheet(isPresented: $navigationState.isShowingWorkLogCreate) {
       if let workTopicId = workLogDraftStore.activeWorkTopicId {
         WorkLogCreateView(workTopicId: workTopicId)
-          .environment(workLogDraftStore)
-          .environment(workTopicStore)
       }
     }
     .sheet(isPresented: $navigationState.isShowingSettings) {
       SettingsView()
     }
+    .environment(workTopicStore)
+    .environment(workLogDraftStore)
     .onAppear {
+      workTopicStore.start()
       workLogDraftStore.restore()
     }
     .onDisappear {
+      workTopicStore.stop()
       workLogDraftStore.endLiveActivity()
     }
   }

@@ -3,6 +3,7 @@
   import SwiftUI
 
   struct MacOSMainView: View {
+    let uid: String
     @EnvironmentObject private var authState: AuthState
     @State private var selection: SidebarItem? = .workLogs
 
