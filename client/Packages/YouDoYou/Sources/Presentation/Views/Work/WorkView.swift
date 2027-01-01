@@ -39,6 +39,11 @@ public struct WorkView: View {
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     .navigationTitle("Work")
     .toolbarTitleDisplayMode(.automatic)
+    .toolbar {
+      ToolbarItem(placement: .primaryAction) {
+        UserIconButton()
+      }
+    }
     .background(Color.systemGroupedBackground)
   }
 }

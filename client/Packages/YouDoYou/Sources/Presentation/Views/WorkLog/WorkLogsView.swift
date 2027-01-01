@@ -30,11 +30,6 @@ struct WorkLogsView: View {
         .padding(16)
       }
     }
-    .toolbar {
-      ToolbarItem(placement: .primaryAction) {
-        UserIconButton()
-      }
-    }
     .background(Color.systemGroupedBackground)
   }
 }

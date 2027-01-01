@@ -14,5 +14,10 @@ public struct ComingSoonView: View {
       .background(Color.systemGroupedBackground)
       .navigationTitle(title)
       .toolbarTitleDisplayMode(.automatic)
+      .toolbar {
+        ToolbarItem(placement: .primaryAction) {
+          UserIconButton()
+        }
+      }
   }
 }
