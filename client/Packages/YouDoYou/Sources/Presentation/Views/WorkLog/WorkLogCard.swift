@@ -2,8 +2,8 @@ import Domain
 import SwiftUI
 
 struct WorkLogCard: View {
-  @EnvironmentObject var appState: AppState
-  @EnvironmentObject var authState: AuthState
+  @Environment(WorkTopicStore.self) var workTopicStore
+  @Environment(AuthStore.self) var authStore
 
   let workLog: WorkLog
   let repository: any WorkLogRepositoryProtocol
@@ -23,7 +23,7 @@ struct WorkLogCard: View {
   }
 
   private var workTopic: WorkTopic? {
-    appState.workTopics.first { $0.id == workLog.workTopicId }
+    workTopicStore.workTopics.first { $0.id == workLog.workTopicId }
   }
 
   var body: some View {
@@ -31,14 +31,14 @@ struct WorkLogCard: View {
     NavigationLink(
       destination: WorkLogDetailView(
         viewModel: WorkLogDetailViewModel(
-          workLog: workLog, appState: appState, repository: repository)
+          workLog: workLog, workTopicStore: workTopicStore, repository: repository)
       )
     ) {
       VStack(alignment: .leading, spacing: 12) {
         // User
         HStack {
-          if let url = URL(string: authState.user?.photoURL?.absoluteString ?? ""),
-            !(authState.user?.photoURL?.absoluteString ?? "").isEmpty
+          if let url = URL(string: authStore.user?.photoURL?.absoluteString ?? ""),
+            !(authStore.user?.photoURL?.absoluteString ?? "").isEmpty
           {
             AsyncImage(url: url) { image in
               image
@@ -57,7 +57,7 @@ struct WorkLogCard: View {
               .frame(width: 32, height: 32)
           }
           VStack(alignment: .leading, spacing: 2) {
-            Text(authState.user?.displayName ?? "ユーザー")
+            Text(authStore.user?.displayName ?? "ユーザー")
               .font(.subheadline)
               .fontWeight(.medium)
             Text(formattedDate)

@@ -4,7 +4,7 @@ import SwiftUI
 public struct WorkLogCreateView: View {
   @Environment(\.dismiss) var dismiss
   @Environment(WorkLogDraftStore.self) var workLogDraftStore: WorkLogDraftStore
-  @EnvironmentObject var appState: AppState
+  @Environment(WorkTopicStore.self) var workTopicStore
   @State private var showCancelConfirmation = false
   @State private var isLoading = false
   @State private var error: String?
@@ -16,7 +16,7 @@ public struct WorkLogCreateView: View {
   }
 
   private var workTopic: WorkTopic? {
-    appState.workTopics.first { $0.id == workTopicId }
+    workTopicStore.workTopics.first { $0.id == workTopicId }
   }
 
   public var body: some View {

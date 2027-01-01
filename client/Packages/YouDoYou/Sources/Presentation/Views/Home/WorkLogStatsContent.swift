@@ -3,23 +3,27 @@ import Domain
 import SwiftUI
 
 struct WorkLogStatsContent: View {
-  @StateObject private var viewModel: WorkLogStatsViewModel
-
-  init(repository: any WorkLogRepositoryProtocol) {
-    _viewModel = StateObject(wrappedValue: WorkLogStatsViewModel(repository: repository))
-  }
+  @Environment(WorkLogStore.self) private var workLogStore
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 24) {
+    TimelineView(.everyMinute) { context in
+      let todayWorkLogs = workLogStore.workLogs.filter { $0.isStarted(on: context.date) }
+      let totalMinutes = Int(todayWorkLogs.totalDuration) / 60
+
       Today(
-        hourlyIntensity: viewModel.hourlyIntensity,
-        currentHour: viewModel.currentHour,
-        hours: viewModel.todayTotal.hours,
-        minutes: viewModel.todayTotal.minutes
+        hourlyIntensity: hourlyIntensity(of: todayWorkLogs),
+        currentHour: Calendar.current.component(.hour, from: context.date),
+        hours: totalMinutes / 60,
+        minutes: totalMinutes % 60
       )
     }
-    .onAppear { viewModel.startObserving() }
-    .onDisappear { viewModel.stopObserving() }
+  }
+
+  // Relative to the busiest hour, which is 1.
+  private func hourlyIntensity(of workLogs: [WorkLog]) -> [Int: Double] {
+    let durations = workLogs.durationsByHour()
+    guard let longest = durations.values.max(), longest > 0 else { return [:] }
+    return durations.mapValues { $0 / longest }
   }
 }
 

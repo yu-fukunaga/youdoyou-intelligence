@@ -2,19 +2,15 @@ import Domain
 import SwiftUI
 
 struct WorkLogQuickStartContent: View {
-  @EnvironmentObject private var appState: AppState
-  @StateObject private var viewModel: WorkLogQuickStartViewModel
+  @Environment(WorkTopicStore.self) private var workTopicStore
+  @Environment(WorkLogStore.self) private var workLogStore
   @State private var startingWorkTopic: WorkTopic?
-
-  init(repository: any WorkLogRepositoryProtocol) {
-    _viewModel = StateObject(wrappedValue: WorkLogQuickStartViewModel(repository: repository))
-  }
 
   var body: some View {
     HStack(spacing: 12) {
       ScrollView(.horizontal, showsIndicators: false) {
         HStack(spacing: 8) {
-          ForEach(viewModel.recentWorkTopics(in: appState.workTopics)) { workTopic in
+          ForEach(workLogStore.workLogs.recentWorkTopics(in: workTopicStore.workTopics, limit: 6)) { workTopic in
             Button {
               startingWorkTopic = workTopic
             } label: {
@@ -30,7 +26,7 @@ struct WorkLogQuickStartContent: View {
       Divider()
         .frame(height: 40)
 
-      NavigationLink(destination: WorkTopicsView(workTopics: appState.workTopics)) {
+      NavigationLink(destination: WorkTopicsView(workTopics: workTopicStore.workTopics)) {
         VStack(spacing: 4) {
           Image(systemName: "folder.fill")
             .font(.title2)
@@ -43,8 +39,6 @@ struct WorkLogQuickStartContent: View {
         .frame(width: 56)
       }
     }
-    .onAppear { viewModel.startObserving() }
-    .onDisappear { viewModel.stopObserving() }
     .sheet(item: $startingWorkTopic) { workTopic in
       WorkLogCreateView(workTopicId: workTopic.id)
         .presentationCornerRadius(16)

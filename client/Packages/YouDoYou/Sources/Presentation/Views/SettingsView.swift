@@ -1,7 +1,7 @@
 import SwiftUI
 
 public struct SettingsView: View {
-  @EnvironmentObject private var authState: AuthState
+  @Environment(AuthStore.self) private var authStore
 
   public init() {}
 
@@ -17,7 +17,7 @@ public struct SettingsView: View {
 
       Section {
         Button(role: .destructive) {
-          try? authState.signOut()
+          try? authStore.signOut()
         } label: {
           Text("Sign Out")
         }

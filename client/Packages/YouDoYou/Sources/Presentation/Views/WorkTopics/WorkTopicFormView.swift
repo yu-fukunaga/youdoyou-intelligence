@@ -12,7 +12,7 @@ import Domain
 
   public struct WorkTopicFormView: View {
     @Environment(\.dismiss) var dismiss
-    @EnvironmentObject var appState: AppState
+    @Environment(WorkTopicStore.self) var workTopicStore
     public let mode: WorkTopicFormMode
 
     @State private var title = ""
@@ -62,7 +62,7 @@ import Domain
       do {
         var imageUrl = existingImageUrl
         if let imageData {
-          imageUrl = try await appState.workTopicRepository.uploadImage(workTopicId: workTopicId, data: imageData)
+          imageUrl = try await workTopicStore.workTopicRepository.uploadImage(workTopicId: workTopicId, data: imageData)
         }
         let trimmedDescription = description.isEmpty ? nil : description
 
@@ -74,12 +74,12 @@ import Domain
             description: trimmedDescription,
             imageUrl: imageUrl
           )
-          try await appState.workTopicRepository.add(newWorkTopic)
+          try await workTopicStore.workTopicRepository.add(newWorkTopic)
         case .edit(var workTopic):
           workTopic.title = title
           workTopic.description = trimmedDescription
           workTopic.imageUrl = imageUrl
-          try await appState.workTopicRepository.update(workTopic)
+          try await workTopicStore.workTopicRepository.update(workTopic)
         }
         dismiss()
       }

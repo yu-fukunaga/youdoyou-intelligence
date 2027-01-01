@@ -1,9 +1,10 @@
 import Domain
-import SwiftUI
+import Observation
 
+@Observable
 @MainActor
-public class AppState: ObservableObject {
-  @Published public private(set) var workTopics: [WorkTopic] = []
+public final class WorkTopicStore {
+  public private(set) var workTopics: [WorkTopic] = []
 
   public let workTopicRepository: any WorkTopicRepositoryProtocol
   private var workTopicListener: (any ListenerHandle)?

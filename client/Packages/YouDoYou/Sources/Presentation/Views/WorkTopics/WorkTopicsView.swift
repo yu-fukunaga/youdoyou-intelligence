@@ -3,7 +3,7 @@ import SwiftUI
 
 public struct WorkTopicsView: View {
   private let workTopics: [WorkTopic]
-  @EnvironmentObject private var appState: AppState
+  @Environment(WorkTopicStore.self) private var workTopicStore
   @State private var startingWorkTopic: WorkTopic?
   @State private var editingWorkTopic: WorkTopic?
   @State private var deletingWorkTopic: WorkTopic?
@@ -66,7 +66,7 @@ public struct WorkTopicsView: View {
     #endif
     .alert("このトピックを削除しますか？", isPresented: isDeleteAlertPresented, presenting: deletingWorkTopic) { workTopic in
       Button("削除", role: .destructive) {
-        Task { try? await appState.workTopicRepository.delete(id: workTopic.id) }
+        Task { try? await workTopicStore.workTopicRepository.delete(id: workTopic.id) }
       }
       Button("キャンセル", role: .cancel) {}
     } message: { _ in

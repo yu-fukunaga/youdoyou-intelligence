@@ -3,7 +3,8 @@
   import SwiftUI
 
   struct MacOSMainView: View {
-    @EnvironmentObject private var authState: AuthState
+    let uid: String
+    @Environment(AuthStore.self) private var authStore
     @State private var selection: SidebarItem? = .workLogs
 
     var body: some View {
@@ -24,7 +25,7 @@
           Text(selection?.title ?? "")
             .font(.title)
           Button("Sign Out") {
-            try? authState.signOut()
+            try? authStore.signOut()
           }
         }
       }

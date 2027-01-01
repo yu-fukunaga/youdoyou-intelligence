@@ -3,14 +3,22 @@ import Presentation
 import SwiftUI
 
 struct IOSMainView: View {
-  let workLogRepository: WorkLogRepository
+  private let workLogRepository: WorkLogRepository
+  @State private var workTopicStore: WorkTopicStore
+  @State private var workLogStore: WorkLogStore
   @State private var workLogDraftStore: WorkLogDraftStore
-  @EnvironmentObject private var appState: AppState
-  @StateObject private var navigationState = NavigationState()
+  @State private var isShowingWorkLogCreate = false
   @State private var selectedTab = 0
 
-  init(workLogRepository: WorkLogRepository) {
+  init(uid: String) {
+    let workLogRepository = WorkLogRepository(uid: uid)
     self.workLogRepository = workLogRepository
+    self._workTopicStore = State(
+      initialValue: WorkTopicStore(workTopicRepository: WorkTopicRepository(uid: uid))
+    )
+    self._workLogStore = State(
+      initialValue: WorkLogStore(workLogRepository: workLogRepository)
+    )
     self._workLogDraftStore = State(
       initialValue: WorkLogDraftStore(
         workLogRepository: workLogRepository,
@@ -39,9 +47,6 @@ struct IOSMainView: View {
         }
         .tag(1)
       }
-      .environment(workLogDraftStore)
-      .environmentObject(appState)
-      .environmentObject(navigationState)
       .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("navigateToWorkLogs"))) { _ in
         selectedTab = 0
       }
@@ -50,28 +55,28 @@ struct IOSMainView: View {
 
       if workLogDraftStore.isRunning {
         TimerBanner {
-          navigationState.isShowingWorkLogCreate = true
+          isShowingWorkLogCreate = true
         }
-        .environment(workLogDraftStore)
-        .environmentObject(appState)
         .padding(.horizontal, 16)
         .padding(.bottom, 80)
       }
     }
-    .sheet(isPresented: $navigationState.isShowingWorkLogCreate) {
+    .sheet(isPresented: $isShowingWorkLogCreate) {
       if let workTopicId = workLogDraftStore.activeWorkTopicId {
         WorkLogCreateView(workTopicId: workTopicId)
-          .environment(workLogDraftStore)
-          .environmentObject(appState)
       }
     }
-    .sheet(isPresented: $navigationState.isShowingSettings) {
-      SettingsView()
-    }
+    .environment(workTopicStore)
+    .environment(workLogStore)
+    .environment(workLogDraftStore)
     .onAppear {
+      workTopicStore.start()
+      workLogStore.start()
       workLogDraftStore.restore()
     }
     .onDisappear {
+      workTopicStore.stop()
+      workLogStore.stop()
       workLogDraftStore.endLiveActivity()
     }
   }

@@ -2,7 +2,7 @@ import Domain
 import SwiftUI
 
 public struct LoginView: View {
-  @EnvironmentObject private var authState: AuthState
+  @Environment(AuthStore.self) private var authStore
   @State private var errorMessage: String?
   @State private var isLoading = false
 
@@ -20,7 +20,7 @@ public struct LoginView: View {
           isLoading = true
           errorMessage = nil
           do {
-            try await authState.signInWithGoogle()
+            try await authStore.signInWithGoogle()
           }
           catch {
             errorMessage = error.localizedDescription
@@ -80,7 +80,7 @@ public struct LoginView: View {
       isLoading = true
       errorMessage = nil
       do {
-        try await authState.signInAsTestUser()
+        try await authStore.signInAsTestUser()
       }
       catch {
         errorMessage = error.localizedDescription
