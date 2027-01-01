@@ -5,11 +5,11 @@ import SwiftUI
 struct MainView: View {
   @State private var workLogRepository: WorkLogRepository
 
-  @StateObject private var appState: AppState
+  @State private var workTopicStore: WorkTopicStore
 
   init(uid: String) {
-    _appState = StateObject(
-      wrappedValue: AppState(workTopicRepository: WorkTopicRepository(uid: uid))
+    _workTopicStore = State(
+      initialValue: WorkTopicStore(workTopicRepository: WorkTopicRepository(uid: uid))
     )
     self.workLogRepository = WorkLogRepository(uid: uid)
   }
@@ -22,12 +22,12 @@ struct MainView: View {
         IOSMainView(workLogRepository: workLogRepository)
       #endif
     }
-    .environmentObject(appState)
+    .environment(workTopicStore)
     .onAppear {
-      appState.start()
+      workTopicStore.start()
     }
     .onDisappear {
-      appState.stop()
+      workTopicStore.stop()
     }
   }
 }

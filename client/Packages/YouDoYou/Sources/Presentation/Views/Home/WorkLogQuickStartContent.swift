@@ -2,7 +2,7 @@ import Domain
 import SwiftUI
 
 struct WorkLogQuickStartContent: View {
-  @EnvironmentObject private var appState: AppState
+  @Environment(WorkTopicStore.self) private var workTopicStore
   @StateObject private var viewModel: WorkLogQuickStartViewModel
   @State private var startingWorkTopic: WorkTopic?
 
@@ -14,7 +14,7 @@ struct WorkLogQuickStartContent: View {
     HStack(spacing: 12) {
       ScrollView(.horizontal, showsIndicators: false) {
         HStack(spacing: 8) {
-          ForEach(viewModel.recentWorkTopics(in: appState.workTopics)) { workTopic in
+          ForEach(viewModel.recentWorkTopics(in: workTopicStore.workTopics)) { workTopic in
             Button {
               startingWorkTopic = workTopic
             } label: {
@@ -30,7 +30,7 @@ struct WorkLogQuickStartContent: View {
       Divider()
         .frame(height: 40)
 
-      NavigationLink(destination: WorkTopicsView(workTopics: appState.workTopics)) {
+      NavigationLink(destination: WorkTopicsView(workTopics: workTopicStore.workTopics)) {
         VStack(spacing: 4) {
           Image(systemName: "folder.fill")
             .font(.title2)

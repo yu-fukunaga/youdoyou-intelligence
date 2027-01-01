@@ -4,7 +4,7 @@ import SwiftUI
 
 public struct ReportView: View {
   @StateObject private var viewModel: ReportViewModel
-  @EnvironmentObject private var appState: AppState
+  @Environment(WorkTopicStore.self) private var workTopicStore
 
   public init(repository: any WorkLogRepositoryProtocol) {
     _viewModel = StateObject(wrappedValue: ReportViewModel(repository: repository))
@@ -190,7 +190,7 @@ public struct ReportView: View {
   }
 
   private var barChart: some View {
-    let bars = viewModel.barChartColumns(workTopics: appState.workTopics)
+    let bars = viewModel.barChartColumns(workTopics: workTopicStore.workTopics)
     let maxHours = niceMaxHours(bars.map { $0.total / 3600 }.max() ?? 0)
     // Placeholder columns (beyond the current PeriodType's real bucket count) are
     // squeezed to width 0 so only real columns share the available width - see
@@ -342,7 +342,7 @@ public struct ReportView: View {
   private static let cardCornerRadius: CGFloat = 16
 
   private var totalsArea: some View {
-    let bars = viewModel.barChartColumns(workTopics: appState.workTopics)
+    let bars = viewModel.barChartColumns(workTopics: workTopicStore.workTopics)
     let selectedBar = viewModel.selectedBarIndex.flatMap { index in bars.first { $0.id == index } }
 
     return HStack(spacing: 12) {
@@ -378,7 +378,7 @@ public struct ReportView: View {
   // MARK: - Summary List
 
   private var summaryList: some View {
-    let rows = viewModel.listRows(workTopics: appState.workTopics)
+    let rows = viewModel.listRows(workTopics: workTopicStore.workTopics)
     return LazyVStack(spacing: 0) {
       ForEach(rows) { row in
         summaryRowView(row)

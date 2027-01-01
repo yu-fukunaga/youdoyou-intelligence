@@ -5,7 +5,7 @@ import SwiftUI
 struct IOSMainView: View {
   let workLogRepository: WorkLogRepository
   @State private var workLogDraftStore: WorkLogDraftStore
-  @EnvironmentObject private var appState: AppState
+  @Environment(WorkTopicStore.self) private var workTopicStore
   @StateObject private var navigationState = NavigationState()
   @State private var selectedTab = 0
 
@@ -40,7 +40,7 @@ struct IOSMainView: View {
         .tag(1)
       }
       .environment(workLogDraftStore)
-      .environmentObject(appState)
+      .environment(workTopicStore)
       .environmentObject(navigationState)
       .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("navigateToWorkLogs"))) { _ in
         selectedTab = 0
@@ -53,7 +53,7 @@ struct IOSMainView: View {
           navigationState.isShowingWorkLogCreate = true
         }
         .environment(workLogDraftStore)
-        .environmentObject(appState)
+        .environment(workTopicStore)
         .padding(.horizontal, 16)
         .padding(.bottom, 80)
       }
@@ -62,7 +62,7 @@ struct IOSMainView: View {
       if let workTopicId = workLogDraftStore.activeWorkTopicId {
         WorkLogCreateView(workTopicId: workTopicId)
           .environment(workLogDraftStore)
-          .environmentObject(appState)
+          .environment(workTopicStore)
       }
     }
     .sheet(isPresented: $navigationState.isShowingSettings) {

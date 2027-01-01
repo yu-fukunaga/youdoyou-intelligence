@@ -26,7 +26,7 @@ public class WorkLogDetailViewModel: ObservableObject {
 
   public init(
     workLog: WorkLog,
-    appState: AppState,
+    workTopicStore: WorkTopicStore,
     repository: any WorkLogRepositoryProtocol
   ) {
     self.workLog = workLog
@@ -34,7 +34,7 @@ public class WorkLogDetailViewModel: ObservableObject {
     self.content = workLog.comment
     self.startDate = workLog.startTime
     self.endDate = workLog.endTime
-    self.workTopic = appState.workTopics.first { $0.id == workLog.workTopicId }
+    self.workTopic = workTopicStore.workTopics.first { $0.id == workLog.workTopicId }
   }
 
   public func delete() async {

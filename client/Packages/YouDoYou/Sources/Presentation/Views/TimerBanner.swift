@@ -3,7 +3,7 @@ import SwiftUI
 
 public struct TimerBanner: View {
   @Environment(WorkLogDraftStore.self) var workLogDraftStore: WorkLogDraftStore
-  @EnvironmentObject var appState: AppState
+  @Environment(WorkTopicStore.self) var workTopicStore
   var onTap: () -> Void
 
   public init(onTap: @escaping () -> Void) {
@@ -11,7 +11,7 @@ public struct TimerBanner: View {
   }
 
   private var workTopic: WorkTopic? {
-    appState.workTopics.first { $0.id == workLogDraftStore.activeWorkTopicId }
+    workTopicStore.workTopics.first { $0.id == workLogDraftStore.activeWorkTopicId }
   }
 
   public var body: some View {

@@ -2,7 +2,7 @@ import Domain
 import SwiftUI
 
 struct WorkLogCard: View {
-  @EnvironmentObject var appState: AppState
+  @Environment(WorkTopicStore.self) var workTopicStore
   @EnvironmentObject var authState: AuthState
 
   let workLog: WorkLog
@@ -23,7 +23,7 @@ struct WorkLogCard: View {
   }
 
   private var workTopic: WorkTopic? {
-    appState.workTopics.first { $0.id == workLog.workTopicId }
+    workTopicStore.workTopics.first { $0.id == workLog.workTopicId }
   }
 
   var body: some View {
@@ -31,7 +31,7 @@ struct WorkLogCard: View {
     NavigationLink(
       destination: WorkLogDetailView(
         viewModel: WorkLogDetailViewModel(
-          workLog: workLog, appState: appState, repository: repository)
+          workLog: workLog, workTopicStore: workTopicStore, repository: repository)
       )
     ) {
       VStack(alignment: .leading, spacing: 12) {
