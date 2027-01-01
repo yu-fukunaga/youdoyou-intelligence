@@ -19,7 +19,7 @@ public struct HomeView: View {
           destination: WorkLogsView(repository: workLogRepository)
         )
       } content: {
-        WorkLogStatsContent(repository: workLogRepository)
+        WorkLogStatsContent()
       }
 
       HomeCard(verticalPadding: 12) {
@@ -31,7 +31,7 @@ public struct HomeView: View {
         .fontWeight(.semibold)
         .foregroundColor(.indigo)
       } content: {
-        WorkLogQuickStartContent(repository: workLogRepository)
+        WorkLogQuickStartContent()
       }
 
       Spacer()

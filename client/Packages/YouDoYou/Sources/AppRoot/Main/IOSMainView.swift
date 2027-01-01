@@ -5,6 +5,7 @@ import SwiftUI
 struct IOSMainView: View {
   private let workLogRepository: WorkLogRepository
   @State private var workTopicStore: WorkTopicStore
+  @State private var workLogStore: WorkLogStore
   @State private var workLogDraftStore: WorkLogDraftStore
   @StateObject private var navigationState = NavigationState()
   @State private var selectedTab = 0
@@ -14,6 +15,9 @@ struct IOSMainView: View {
     self.workLogRepository = workLogRepository
     self._workTopicStore = State(
       initialValue: WorkTopicStore(workTopicRepository: WorkTopicRepository(uid: uid))
+    )
+    self._workLogStore = State(
+      initialValue: WorkLogStore(workLogRepository: workLogRepository)
     )
     self._workLogDraftStore = State(
       initialValue: WorkLogDraftStore(
@@ -67,13 +71,16 @@ struct IOSMainView: View {
       SettingsView()
     }
     .environment(workTopicStore)
+    .environment(workLogStore)
     .environment(workLogDraftStore)
     .onAppear {
       workTopicStore.start()
+      workLogStore.start()
       workLogDraftStore.restore()
     }
     .onDisappear {
       workTopicStore.stop()
+      workLogStore.stop()
       workLogDraftStore.endLiveActivity()
     }
   }

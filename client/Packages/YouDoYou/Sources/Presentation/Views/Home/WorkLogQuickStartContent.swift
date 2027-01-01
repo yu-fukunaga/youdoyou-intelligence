@@ -3,18 +3,14 @@ import SwiftUI
 
 struct WorkLogQuickStartContent: View {
   @Environment(WorkTopicStore.self) private var workTopicStore
-  @StateObject private var viewModel: WorkLogQuickStartViewModel
+  @Environment(WorkLogStore.self) private var workLogStore
   @State private var startingWorkTopic: WorkTopic?
-
-  init(repository: any WorkLogRepositoryProtocol) {
-    _viewModel = StateObject(wrappedValue: WorkLogQuickStartViewModel(repository: repository))
-  }
 
   var body: some View {
     HStack(spacing: 12) {
       ScrollView(.horizontal, showsIndicators: false) {
         HStack(spacing: 8) {
-          ForEach(viewModel.recentWorkTopics(in: workTopicStore.workTopics)) { workTopic in
+          ForEach(workLogStore.workLogs.recentWorkTopics(in: workTopicStore.workTopics, limit: 6)) { workTopic in
             Button {
               startingWorkTopic = workTopic
             } label: {
@@ -43,8 +39,6 @@ struct WorkLogQuickStartContent: View {
         .frame(width: 56)
       }
     }
-    .onAppear { viewModel.startObserving() }
-    .onDisappear { viewModel.stopObserving() }
     .sheet(item: $startingWorkTopic) { workTopic in
       WorkLogCreateView(workTopicId: workTopic.id)
         .presentationCornerRadius(16)
